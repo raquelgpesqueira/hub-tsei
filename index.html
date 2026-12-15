@@ -2244,12 +2244,12 @@ let tutor = null;
     });
 
     const tutorToggleBtn = document.getElementById('tutorToggleBtn');
+    const tutorCloseBtn = document.getElementById('tutorCloseBtn');
     const tutorDrawer = document.getElementById('tutorIaContainer');
 
-    tutorToggleBtn?.addEventListener('click', () => {
-      if (!tutorDrawer) return;
-      const willOpen = tutorDrawer.hasAttribute('hidden');
-      if (willOpen) {
+    function setTutorOpen(open) {
+      if (!tutorDrawer || !tutorToggleBtn) return;
+      if (open) {
         tutorDrawer.removeAttribute('hidden');
         tutorDrawer.classList.remove('is-closed');
         tutorToggleBtn.setAttribute('aria-expanded', 'true');
@@ -2259,6 +2259,17 @@ let tutor = null;
         tutorDrawer.classList.add('is-closed');
         tutorToggleBtn.setAttribute('aria-expanded', 'false');
       }
+    }
+
+    tutorToggleBtn?.addEventListener('click', () => {
+      if (!tutorDrawer) return;
+      setTutorOpen(tutorDrawer.hasAttribute('hidden'));
+    });
+
+    tutorCloseBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setTutorOpen(false);
     });
   </script>
 </body>
