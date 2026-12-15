@@ -103,4 +103,37 @@ body.recall-mode .recall.revealed {
     box-shadow: none !important;
     break-inside: avoid;
   }
+
+
+   
+   .tutor-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+}
+
+.tutor-panel.tutor-drawer {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.75rem;
+  z-index: 45;
+  width: min(420px, calc(100vw - 2rem));
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+  margin-top: 0;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+}
 }
