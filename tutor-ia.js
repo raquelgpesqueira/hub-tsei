@@ -82,7 +82,7 @@ class TutorChatController {
     this._bindEvents();
     this.appendMessage(
       "assistant",
-      "Lista. Pregunta sobre el texto activo. Por defecto respondo breve y al grano; puedes usar «Dime más» (amplía con fuentes fiables externas), «Más simple» o «Resumir»."
+      "Pregunta sobre el texto activo."
     );
   }
 
