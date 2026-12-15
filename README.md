@@ -54,7 +54,7 @@ Para agilizar el repaso durante las sesiones de estudio, la interfaz incorpora a
 - **Criterio y rigor:** Responde como experta con análisis crítico, apoyándose en datos reales y contrastados y diferenciando lo que dice el texto de lo que es criterio o marco de la materia.
 - **Sin inventar ni confabular:** Si un dato, autor, cifra, criterio o explicación no está en el texto ni está contrastado, lo indica abiertamente en lugar de inventarlo o rellenar huecos.
 - **Sin omitir lo esencial:** Conserva condiciones, excepciones o límites relevantes para no distorsionar el concepto.
-- **Concisa por defecto:** Contesta de forma breve y escueta, sin rodeos ni relleno (salvo que se le pida otro nivel mediante los botones superiores o escribiendo *«Dime más»*, *«Dime menos»*, *«Más simple»* o *«Más complejo»*).
+- **Concisa por defecto:** Contesta de forma breve y escueta, sin rodeos ni relleno.
 
 ### Limitaciones y seguridad
 - Depende del texto activo que se le pase en cada consulta y de que el endpoint `POST` esté configurado y operativo.
