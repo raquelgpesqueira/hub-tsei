@@ -1,0 +1,156 @@
+.tutor-panel {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 1rem;
+  margin-top: 1.25rem;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.tutor-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.tutor-title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.tutor-subtitle {
+  font-size: 0.8rem;
+  color: #475569;
+  margin: 0.15rem 0 0;
+}
+
+.tutor-config {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .tutor-config {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tutor-input,
+.tutor-select,
+.tutor-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  background: #f8fafc;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.tutor-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tutor-chip {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tutor-chip.is-active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.tutor-messages {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  margin-bottom: 0.75rem;
+}
+
+.tutor-msg {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.tutor-msg--user {
+  align-self: flex-end;
+  background: #0f172a;
+  color: #ffffff;
+  max-width: 85%;
+}
+
+.tutor-msg--assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  max-width: 92%;
+}
+
+.tutor-msg--error {
+  align-self: stretch;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  font-size: 0.82rem;
+}
+
+.tutor-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+.tutor-btn {
+  border: none;
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.tutor-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tutor-btn--ghost {
+  background: transparent;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8rem;
+}
