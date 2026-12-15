@@ -31,72 +31,7 @@
       }
     };
   </script>
-  <style>
-    body {
-      background-color: #f8fafc;
-      color: #0f172a;
-      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
-      background-size: 22px 22px;
-    }
-    html.dark body {
-      background-color: #020617;
-      color: #f1f5f9;
-      background-image: radial-gradient(#1e293b 0.8px, transparent 0.8px);
-    }
-    .lab-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 0.5rem;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    html.dark .lab-card {
-      background: #0f172a;
-      border-color: #334155;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-    }
-    .lab-header {
-      background-color: #f1f5f9;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    html.dark .lab-header {
-      background-color: #1e293b;
-      border-bottom-color: #334155;
-    }
-    /* Modo Autoevaluación */
-    body.recall-mode .recall {
-      background-color: #1e293b;
-      color: transparent !important;
-      border-radius: 0.25rem;
-      padding: 0 0.35rem;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.15s ease;
-      box-decoration-break: clone;
-      -webkit-box-decoration-break: clone;
-    }
-    html.dark body.recall-mode .recall {
-      background-color: #3b82f6;
-    }
-    body.recall-mode .recall:hover {
-      background-color: #334155;
-    }
-    body.recall-mode .recall.revealed {
-      background-color: #dbeafe;
-      color: #1e3a8a !important;
-      user-select: auto;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Estilos limpios para impresión / PDF */
-    @media print {
-      header, aside, #searchResultsBar, #quizModal, .no-print { display: none !important; }
-      body { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
-      main { grid-column: span 12 / span 12 !important; }
-      .section-body { display: block !important; }
-      .lab-card { border: 1px solid #94a3b8 !important; box-shadow: none !important; break-inside: avoid; }
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
