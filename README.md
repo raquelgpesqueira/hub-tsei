@@ -1,8 +1,8 @@
-# tsei-study-hub 🧠
+# hub-tsei 🧠
 
-Interactive technical study hub for **CFGS Educación Infantil (TSEI)** covering 7 core modules with structured notes, SVG diagrams/timelines, active recall mode, real-time search, progress tracking, quick verification tests, and an integrated AI syllabus tutor (**La Tutora**).
+Interactive technical study hub for **CFGS Educación Infantil (TSEI)** covering 7 core modules with structured notes, inline SVG diagrams and timelines, active recall mode, real-time search, progress tracking, quick verification tests, and an integrated AI syllabus tutor (**La Tutora**).
 
-This repository contains an original study workbench and curated syllabus notes created by the repository owner with AI-assisted structuring, validation and refinement workflows.
+This repository contains an original study workbench and curated syllabus notes created by the repository owner with AI-assisted structuring, validation, and refinement workflows.
 
 ---
 
@@ -10,54 +10,54 @@ This repository contains an original study workbench and curated syllabus notes 
 
 - **DSA** (*Desarrollo Psicoafectivo*): Affective development (0–6 years) and social development (0–6 years), including Piaget, Wallon, Freud, Bowlby, Ainsworth, Vygotsky, Erikson, Bronfenbrenner, attachment, emotional/social conflicts, and school adaptation.
 - **DASP** (*Digitalización en los Sectores Productivos*): Digitalization milestones, organizational impact, IT vs. OT environments and convergence, DigComp, and Enabling Digital Technologies (Blockchain, IoT, AI/ML, Big Data, Cloud Computing, and Cybersecurity).
-- **ECO** (*Expresión y Comunicación*): Regulatory framework (LOE/LOMLOE, RD 95/2022, Decreto 36/2022), language acquisition and stages, oral language, bilingualism/diglossia, communication/language disorders, SAC (with and without aid), children's literature, body expression, and dramatic play.
+- **ECO** (*Expresión y Comunicación*): Regulatory framework (LOE/LOMLOE, RD 95/2022, Decreto 36/2022), language acquisition and stages, oral language, bilingualism/diglossia, communication/language disorders, AAC/SAC (aided and unaided), children's literature, body expression, and dramatic play.
 - **HHSS** (*Habilidades Sociales*): Social skills, behavioral styles, verbal/non-verbal/paralinguistic communication, Hall's distance zones, social skills training, group dynamics, leadership styles, and sociograms.
-- **IFAM** (*Intervención con Familias y Menores en Riesgo*): Child rights milestones and legislation (including LOPJM, LOPIVI, LORPM, and EU KIDS ACT), care/residential centers, parenting styles, TSEI reporting protocol and urgency criteria (plus explicit notes on sections marked *NO ENTRA*), center organs, documentation, and PEI.
-- **IPE II** (*Itinerario Personal para la Empleabilidad II*): Job search channels, AI in recruitment, personal branding, Europass documents, personal/social/emotional competencies, assertiveness, Eisenhower matrix, team stages, Design Thinking, Lean Startup, ESG, and Agenda 2030.
-- **SASP** (*Sostenibilidad Aplicada al Sistema Productivo*): Brundtland report, 17 SDGs and 5 pillars, circular economy and Ellen MacArthur butterfly diagram, biodiversity/pollution/social challenges, greenwashing and EU directive, ecosystem health, and conservation policies.
+- **IFAM** (*Intervención con Familias y Menores en Riesgo*): Child rights milestones and legislation (including LOPJM, LOPIVI, LORPM, and EU KIDS ACT), care/residential centers, parenting styles, TSEI reporting protocol and urgency criteria (plus explicit notes on sections marked *NO ENTRA*), center governing bodies, documentation, and Individualized Educational Plans (PEI).
+- **IPE II** (*Itinerario Personal para la Empleabilidad II*): Job search channels, AI in recruitment, personal branding, Europass documents, personal/social/emotional competencies, assertiveness, Eisenhower matrix, team development stages, Design Thinking, Lean Startup, ESG, and Agenda 2030.
+- **SASP** (*Sostenibilidad Aplicada al Sistema Productivo*): Brundtland Report, 17 SDGs and 5 pillars, circular economy and Ellen MacArthur butterfly diagram, biodiversity/pollution/social challenges, greenwashing and EU Directive, ecosystem health, and conservation policies.
 
 ---
 
 ## 🛠️ Architecture & Core Web Features
 
-- `index.html` (or `hub_de_estudio_cfgs_educaci_n_infantil_7_asignaturas.html`): Self-contained single-page application (SPA) with Tailwind CSS via CDN, inline SVG diagrams, collapsible study blocks, and embedded syllabus/quiz data.
-- **Modo Autoevaluación**: Masks `.recall` key terms so they can be clicked individually to reveal answers.
-- **Buscador en tiempo real**: Filters sections in the active subject and shows match counts across the other subjects.
-- **Progreso persistente**: Saves reviewed topics in `localStorage` (`tsei_lab_completed_topics_v1`) and calculates global and per-subject progress.
-- **Test Rápido**: Modal self-assessment quiz per subject with immediate feedback and syllabus explanations.
+- **`index.html`** *(or `hub_de_estudio_cfgs_educaci_n_infantil_7_asignaturas.html`)*: Self-contained single-page application (SPA) built with Tailwind CSS via CDN, inline SVG diagrams, collapsible study blocks, and embedded syllabus/quiz data.
+- **Active Recall Mode (*Modo Autoevaluación*)**: Masks `.recall` key terms so they can be clicked individually to test memory retention.
+- **Real-Time Global Search**: Filters study blocks within the active module and displays cross-module match counts across the remaining subjects.
+- **Persistent Progress Tracking**: Saves reviewed topics in `localStorage` (`tsei_lab_completed_topics_v1`) and computes both global and per-subject completion rates.
+- **Quick Verification Quiz (*Test Rápido*)**: Interactive modal quiz per subject with instant feedback and syllabus-grounded explanations.
 
 ---
 
-## ⌨️ Controles y Teclas / Acciones Rápidas de la Web
+## ⌨️ Quick Controls & Web Shortcuts
 
-Para agilizar el repaso durante las sesiones de estudio, la interfaz incorpora accesos directos y botones rápidos de control y modulación de respuesta:
+To streamline study sessions, the interface provides quick-action controls and response-depth commands:
 
-| Acción / Comando rápido | Qué hace en la web |
+| Action / Quick Command | Function in the Web App |
 | :--- | :--- |
-| **Buscador global** | Filtra al instante los bloques del tema activo y muestra coincidencias cruzadas en el resto de asignaturas. |
-| **Contraer / Expandir todo** | Pliega o despliega todos los bloques teóricos de la asignatura actual en un clic. |
-| **Modo Autoevaluación** | Oculta los conceptos clave (`.recall`) para practicar recuerdo activo pulsando sobre cada término. |
-| **Test Rápido** | Abre el cuestionario modal de verificación del módulo activo con corrección inmediata y explicación del temario. |
+| **Global Search Bar** | Filters sections in the active subject in real time and shows match badges for the other 6 modules. |
+| **Collapse / Expand All** | Toggles all theoretical study blocks in the active subject with a single click. |
+| **Active Recall Mode** | Conceals key terms (`.recall`) so you can click each item individually to reveal the answer. |
+| **Quick Test (*Test Rápido*)** | Launches the modal self-assessment quiz for the active subject with immediate grading and explanations. |
 
 ---
 
-## 💬 La Tutora · Chat Web del Temario
+## 💬 La Tutora · Embedded Syllabus Chat
 
-### Qué es y qué hace
-**La Tutora** es un chat integrado directamente en la página que responde a preguntas sobre el texto de estudio activo mediante peticiones `fetch` (`POST`), permitiendo resolver dudas, contrastar conceptos y ajustar la profundidad de las explicaciones sin salir del temario.
+### Overview
+**Tutora** is an embedded chat assistant integrated directly into the study hub that answers questions about the active syllabus text via `fetch` (`POST`) requests, allowing students to clarify doubts, contrast concepts, and adjust explanation depth without leaving their notes.
 
-### Reglas de comportamiento
-- **Criterio y rigor:** Responde como experta con análisis crítico, apoyándose en datos reales y contrastados y diferenciando lo que dice el texto de lo que es criterio o marco de la materia.
-- **Sin inventar ni confabular:** Si un dato, autor, cifra, criterio o explicación no está en el texto ni está contrastado, lo indica abiertamente en lugar de inventarlo o rellenar huecos.
-- **Sin omitir lo esencial:** Conserva condiciones, excepciones o límites relevantes para no distorsionar el concepto.
-- **Concisa por defecto:** Contesta de forma breve y escueta, sin rodeos ni relleno.
+### Behavioral Rules
+- **Analytical Rigor:** Responds as a subject-matter expert with critical precision, grounding answers in verified facts and distinguishing between explicit syllabus text and broader disciplinary context.
+- **Zero Fabrication:** If a specific figure, author, criterion, or explanation is neither present in the active text nor empirically verified, it states so openly instead of guessing or filling in gaps.
+- **No Essential Omissions:** Preserves relevant conditions, exceptions, and regulatory limits so concepts are never distorted.
+- **Concise by Default:** Delivers brief, direct, fluff-free responses unless adjusted via the quick depth buttons or prompt commands (*«Dime más»*, *«Dime menos»*, *«Más simple»*, *«Más complejo»*).
 
-### Limitaciones y seguridad
-- Depende del texto activo que se le pase en cada consulta y de que el endpoint `POST` esté configurado y operativo.
-- **Seguridad:** No incluyas claves secretas (API keys) en archivos públicos del navegador; si publicas la web en GitHub Pages, enruta las peticiones a través de un backend o función de servidor (*serverless proxy*).
+### Limitations & Security
+- Relies on the active syllabus context passed in each query and requires a properly configured, operational `POST` endpoint.
+- **Security Best Practice:** Never expose secret API keys in public client-side files; when hosting on GitHub Pages, route requests through a secure backend or serverless proxy.
 
 ---
 
 ## 🚀 Live Demo
 
-🔗 raquelgpesqueira.github.io/hub-tsei/
+🔗 https://raquelgpesqueira.github.io/hub-tsei/
