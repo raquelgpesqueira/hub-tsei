@@ -154,3 +154,9 @@
   padding: 0.4rem 0.7rem;
   font-size: 0.8rem;
 }
+.tutor-panel[hidden],
+.tutor-drawer[hidden],
+.tutor-panel.is-closed,
+.tutor-drawer.is-closed {
+  display: none !important;
+}
