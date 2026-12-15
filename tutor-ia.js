@@ -158,6 +158,7 @@ class TutorChatController {
       temperature: this.mode === "complejo" ? 0.2 : 0.1,
       messages
     };
+  }
 
   extractAssistantText(data) {
     // Soporta respuestas estándar tipo { choices: [{ message: { content: "..." } }] }
@@ -169,26 +170,26 @@ class TutorChatController {
     throw new Error("La respuesta JSON no contiene un campo de texto reconocido.");
   }
 
-async sendPrompt(userMessage) {
-  const endpoint = (this.elEndpoint?.value || this.endpoint || "").trim();
-  const apiKey = (this.elApiKey?.value || this.apiKey || "").trim();
+  async sendPrompt(userMessage) {
+    const endpoint = (this.elEndpoint?.value || this.endpoint || "").trim();
+    const apiKey = (this.elApiKey?.value || this.apiKey || "").trim();
 
-  if (endpoint) {
-    this.endpoint = endpoint;
-    localStorage.setItem("tutor_endpoint", endpoint);
-  }
-  if (apiKey) {
-    this.apiKey = apiKey;
-    localStorage.setItem("tutor_apikey", apiKey);
-  }
+    if (endpoint) {
+      this.endpoint = endpoint;
+      localStorage.setItem("tutor_endpoint", endpoint);
+    }
+    if (apiKey) {
+      this.apiKey = apiKey;
+      localStorage.setItem("tutor_apikey", apiKey);
+    }
 
-  if (!endpoint) {
-    this.appendMessage(
-      "error",
-      "Falta la URL del endpoint POST. Indica el endpoint de la API o de tu backend/proxy."
-    );
-    return;
-  }
+    if (!endpoint) {
+      this.appendMessage(
+        "error",
+        "Falta la URL del endpoint POST. Indica el endpoint de la API o de tu backend/proxy."
+      );
+      return;
+    }
 
     this.elSendBtn.disabled = true;
     const thinkingNode = this.appendMessage("assistant", "Consultando el texto...");
