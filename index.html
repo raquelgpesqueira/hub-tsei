@@ -231,6 +231,59 @@
     <main id="mainContent" class="lg:col-span-9 space-y-6"></main>
   </div>
 
+  <!-- CHAT IA TUTORA -->
+  <div class="max-w-[1460px] w-full mx-auto px-3 sm:px-6 pb-6">
+      <section id="tutorIaContainer" class="tutor-panel no-print" aria-label="Chat con la tutora de estudio">
+        <div class="tutor-header">
+          <div>
+            <h3 class="tutor-title">Tutora del temario</h3>
+            <p class="tutor-subtitle">
+              Responde con criterio técnico, rigor y apego estricto al texto. Sin inventar ni rellenar huecos.
+            </p>
+          </div>
+          <button type="button" id="tutorClearBtn" class="tutor-btn tutor-btn--ghost">
+            Limpiar chat
+          </button>
+        </div>
+
+        <div class="tutor-config">
+          <input
+            type="text"
+            id="tutorEndpointInput"
+            class="tutor-input"
+            placeholder="URL del endpoint POST (ej. https://.../v1/chat/completions)"
+          />
+          <input
+            type="password"
+            id="tutorApiKeyInput"
+            class="tutor-input"
+            placeholder="API Key (opcional si va en backend o se usa en pruebas)"
+          />
+        </div>
+
+        <div class="tutor-modes" role="group" aria-label="Registro de respuesta y comandos rápidos">
+          <button type="button" class="tutor-chip is-active" data-mode="concisa">Por defecto: concisa y escueta</button>
+          <button type="button" class="tutor-chip" data-mode="ampliar">Dime más</button>
+          <button type="button" class="tutor-chip" data-mode="resumir">Dime menos</button>
+          <button type="button" class="tutor-chip" data-mode="simple">Más simple</button>
+          <button type="button" class="tutor-chip" data-mode="complejo">Más complejo</button>
+        </div>
+
+        <div id="tutorMessages" class="tutor-messages" aria-live="polite"></div>
+
+        <form id="tutorForm" class="tutor-form">
+          <textarea
+            id="tutorPromptInput"
+            class="tutor-textarea"
+            rows="2"
+            placeholder="Pregunta algo sobre el texto activo o escribe: dime más, dime menos, más simple, más complejo..."
+            required
+          ></textarea>
+          <button type="submit" id="tutorSendBtn" class="tutor-btn">Enviar</button>
+        </form>
+      </section>
+    </div>
+
   <!-- MODAL DUAL DE CUESTIONARIO (DEVQUIZ OFICIAL EMBEBIDO + TEST RÁPIDO) -->
   <div id="quizModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
     <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
@@ -2124,6 +2177,15 @@
     // Inicializar
     parseHash();
     renderAll();
+    if (typeof TutorChatController === 'function') {
+      new TutorChatController({
+        getActiveStudyText: () => {
+          const clone = mainContentEl.cloneNode(true);
+          clone.querySelector('#tutorIaContainer')?.remove();
+          return (clone.innerText || '').trim().slice(0, 12000);
+        }
+      });
+    }
   </script>
 </body>
 </html>
