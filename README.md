@@ -38,10 +38,6 @@ Para agilizar el repaso durante las sesiones de estudio, la interfaz incorpora a
 | **Contraer / Expandir todo** | Pliega o despliega todos los bloques teóricos de la asignatura actual en un clic. |
 | **Modo Autoevaluación** | Oculta los conceptos clave (`.recall`) para practicar recuerdo activo pulsando sobre cada término. |
 | **Test Rápido** | Abre el cuestionario modal de verificación del módulo activo con corrección inmediata y explicación del temario. |
-| **«Dime más»** *(La Tutora)* | Amplía la explicación de la tutora con más detalle y matices del contenido sin inventar nada. |
-| **«Dime menos»** *(La Tutora)* | Reduce la respuesta de la tutora al mínimo imprescindible. |
-| **«Más simple»** *(La Tutora)* | Reformula la respuesta de forma directa y llana, fácil de entender a la primera. |
-| **«Más complejo»** *(La Tutora)* | Eleva el nivel técnico, analítico y estructural con mayor precisión conceptual. |
 
 ---
 
