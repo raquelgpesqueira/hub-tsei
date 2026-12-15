@@ -2232,6 +2232,26 @@
       tutor.appendMessage('user', prompt);
       tutor.sendPrompt(prompt);
     });
+
+    const tutorToggleBtn = document.getElementById('tutorToggleBtn');
+    const tutorDrawer = document.getElementById('tutorIaContainer');
+
+    tutorToggleBtn?.addEventListener('click', () => {
+      if (!tutorDrawer) return;
+      const willOpen = tutorDrawer.hasAttribute('hidden');
+      if (willOpen) {
+        tutorDrawer.removeAttribute('hidden');
+        tutorDrawer.classList.remove('is-closed');
+        tutorToggleBtn.setAttribute('aria-expanded', 'true');
+        document.getElementById('tutorPromptInput')?.focus();
+      } else {
+        tutorDrawer.setAttribute('hidden', '');
+        tutorDrawer.classList.add('is-closed');
+        tutorToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    
   </script>
 </body>
 </html>
