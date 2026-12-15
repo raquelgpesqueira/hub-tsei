@@ -278,6 +278,7 @@
           <button type="button" class="tutor-chip" data-mode="resumir">Dime menos</button>
           <button type="button" class="tutor-chip" data-mode="simple">Más simple</button>
           <button type="button" class="tutor-chip" data-mode="complejo">Más complejo</button>
+          <button type="button" class="tutor-chip" id="tutorSummarizeBtn" data-mode="resumir">Resumir</button>
         </div>
 
         <div id="tutorMessages" class="tutor-messages" aria-live="polite"></div>
@@ -2190,7 +2191,7 @@
     // Inicializar
     parseHash();
     renderAll();
-    if (typeof TutorChatController === 'function') {
+    /*if (typeof TutorChatController === 'function') {
       new TutorChatController({
         getActiveStudyText: () => {
           const clone = mainContentEl.cloneNode(true);    
@@ -2198,7 +2199,25 @@
           return (clone.innerText || '').trim().slice(0, 12000);
         }
       });
+    }*/
+    let tutor = null;
+    if (typeof TutorChatController === 'function') {
+      tutor = new TutorChatController({
+        getActiveStudyText: () => {
+          const clone = mainContentEl.cloneNode(true);
+          clone.querySelector('#tutorIaContainer')?.remove();
+          return (clone.innerText || '').trim().slice(0, 12000);
+        }
+      });
     }
+
+    document.getElementById('tutorSummarizeBtn')?.addEventListener('click', () => {
+      if (!tutor) return;
+      tutor.setMode('resumir');
+      const prompt = 'Resume los puntos clave esenciales del tema activo.';
+      tutor.appendMessage('user', prompt);
+      tutor.sendPrompt(prompt);
+    });
   </script>
 </body>
 </html>
