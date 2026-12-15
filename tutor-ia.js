@@ -154,7 +154,7 @@ class TutorChatController {
 
     // Formato compatible con APIs tipo Chat Completions (OpenAI / compatibles / proxy propio)
     return {
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       temperature: this.mode === "complejo" ? 0.2 : 0.1,
       messages
     };
