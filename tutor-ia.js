@@ -154,11 +154,10 @@ class TutorChatController {
 
     // Formato compatible con APIs tipo Chat Completions (OpenAI / compatibles / proxy propio)
     return {
-      model: "gpt-4o-mini",
+      model: "gemini-2.5-flash",
       temperature: this.mode === "complejo" ? 0.2 : 0.1,
       messages
     };
-  }
 
   extractAssistantText(data) {
     // Soporta respuestas estándar tipo { choices: [{ message: { content: "..." } }] }
