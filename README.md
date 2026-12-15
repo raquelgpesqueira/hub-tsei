@@ -64,4 +64,4 @@ Para agilizar el repaso durante las sesiones de estudio, la interfaz incorpora a
 
 ## 🚀 Live Demo
 
-🔗 https://<tu-usuario-o-org>.github.io/<nombre-del-repo>/
+🔗 raquelgpesqueira.github.io/hub-tsei/
