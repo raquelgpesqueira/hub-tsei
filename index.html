@@ -2213,7 +2213,7 @@
         }
       });
     }*/
-    let tutor = null;
+let tutor = null;
     if (typeof TutorChatController === 'function') {
       tutor = new TutorChatController({
         getActiveStudyText: () => {
@@ -2223,6 +2223,14 @@
         }
       });
     }
+
+    document.getElementById('tutorMoreBtn')?.addEventListener('click', () => {
+      if (!tutor) return;
+      tutor.setMode('ampliar');
+      const prompt = 'Amplía el tema tratado usando fuentes fiables externas al texto de la web, distinguiendo lo que figura en el temario de la ampliación externa.';
+      tutor.appendMessage('user', prompt);
+      tutor.sendPrompt(prompt);
+    });
 
     document.getElementById('tutorSummarizeBtn')?.addEventListener('click', () => {
       if (!tutor) return;
@@ -2249,8 +2257,6 @@
         tutorToggleBtn.setAttribute('aria-expanded', 'false');
       }
     });
-
-    
   </script>
 </body>
 </html>
