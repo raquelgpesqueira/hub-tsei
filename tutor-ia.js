@@ -49,9 +49,12 @@ class TutorChatController {
     defaultEndpoint = "",
     defaultApiKey = ""
   }) {
+    const savedEndpoint = localStorage.getItem("tutor_endpoint") || "";
+    const savedKey = localStorage.getItem("tutor_apikey") || "";
+
     this.getActiveStudyText = getActiveStudyText;
-    this.endpoint = defaultEndpoint;
-    this.apiKey = defaultApiKey;
+    this.endpoint = defaultEndpoint || savedEndpoint;
+    this.apiKey = defaultApiKey || savedKey;
     this.mode = "concisa";
     this.history = []; // { role: 'user' | 'assistant', content: string }
 
@@ -83,10 +86,12 @@ class TutorChatController {
 
     this.elEndpoint?.addEventListener("change", (e) => {
       this.endpoint = e.target.value.trim();
+      localStorage.setItem("tutor_endpoint", this.endpoint);
     });
 
     this.elApiKey?.addEventListener("change", (e) => {
       this.apiKey = e.target.value.trim();
+      localStorage.setItem("tutor_apikey", this.apiKey);
     });
 
     this.elClearBtn?.addEventListener("click", () => {
@@ -165,17 +170,26 @@ class TutorChatController {
     throw new Error("La respuesta JSON no contiene un campo de texto reconocido.");
   }
 
-  async sendPrompt(userMessage) {
-    const endpoint = (this.elEndpoint?.value || this.endpoint || "").trim();
-    const apiKey = (this.elApiKey?.value || this.apiKey || "").trim();
+async sendPrompt(userMessage) {
+  const endpoint = (this.elEndpoint?.value || this.endpoint || "").trim();
+  const apiKey = (this.elApiKey?.value || this.apiKey || "").trim();
 
-    if (!endpoint) {
-      this.appendMessage(
-        "error",
-        "Falta la URL del endpoint POST. Indica el endpoint de la API o de tu backend/proxy."
-      );
-      return;
-    }
+  if (endpoint) {
+    this.endpoint = endpoint;
+    localStorage.setItem("tutor_endpoint", endpoint);
+  }
+  if (apiKey) {
+    this.apiKey = apiKey;
+    localStorage.setItem("tutor_apikey", apiKey);
+  }
+
+  if (!endpoint) {
+    this.appendMessage(
+      "error",
+      "Falta la URL del endpoint POST. Indica el endpoint de la API o de tu backend/proxy."
+    );
+    return;
+  }
 
     this.elSendBtn.disabled = true;
     const thinkingNode = this.appendMessage("assistant", "Consultando el texto...");
