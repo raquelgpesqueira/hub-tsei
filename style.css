@@ -105,8 +105,11 @@ body.recall-mode .recall.revealed {
   }
 
 
+
+
+
    
-   .tutor-fab {
+.tutor-fab {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
@@ -136,4 +139,58 @@ body.recall-mode .recall.revealed {
   margin-top: 0;
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
 }
+
+/* Soporte modo oscuro (html.dark) */
+html.dark .tutor-panel {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.dark .tutor-header {
+  border-bottom-color: #1e293b;
+}
+
+html.dark .tutor-subtitle {
+  color: #94a3b8;
+}
+
+html.dark .tutor-input,
+html.dark .tutor-select,
+html.dark .tutor-textarea {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+html.dark .tutor-chip {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+html.dark .tutor-chip.is-active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+html.dark .tutor-messages {
+  background: #020617;
+  border-color: #334155;
+}
+
+html.dark .tutor-msg--assistant {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.dark .tutor-btn--ghost {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+
+   
 }
