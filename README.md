@@ -20,7 +20,7 @@ This repository contains an original study workbench and curated syllabus notes 
 
 ## 🛠️ Architecture & Core Web Features
 
-- **`index.html`** *(or `hub_de_estudio_cfgs_educaci_n_infantil_7_asignaturas.html`)*: Self-contained single-page application (SPA) built with Tailwind CSS via CDN, inline SVG diagrams, collapsible study blocks, and embedded syllabus/quiz data.
+- **`index.html`**: Self-contained single-page application (SPA) built with Tailwind CSS via CDN, inline SVG diagrams, collapsible study blocks, and embedded syllabus/quiz data.
 - **Active Recall Mode (*Modo Autoevaluación*)**: Masks `.recall` key terms so they can be clicked individually to test memory retention.
 - **Real-Time Global Search**: Filters study blocks within the active module and displays cross-module match counts across the remaining subjects.
 - **Persistent Progress Tracking**: Saves reviewed topics in `localStorage` (`tsei_lab_completed_topics_v1`) and computes both global and per-subject completion rates.
