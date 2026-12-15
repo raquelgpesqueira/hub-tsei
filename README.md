@@ -1,6 +1,6 @@
 # hub-tsei 🧠
 
-Interactive technical study hub for **CFGS Educación Infantil (TSEI)** covering 7 core modules with structured notes, inline SVG diagrams and timelines, active recall mode, real-time search, progress tracking, quick verification tests, and an integrated AI syllabus tutor (**Tutora**).
+Interactive technical study hub for **CFGS Educación Infantil (TSEI)** covering 8 core modules with structured notes, inline SVG diagrams and timelines, active recall mode, real-time search, progress tracking, quick verification tests, and an integrated AI syllabus tutor (**Tutora**).
 
 This repository contains an original study workbench and curated syllabus notes created by the repository owner with AI-assisted structuring, validation, and refinement workflows.
 
