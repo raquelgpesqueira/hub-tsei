@@ -58,6 +58,10 @@ To streamline study sessions, the interface provides quick-action controls and r
 
 ---
 
-## 🚀 Live Demo
+## 🚀 APP
+🔗 https://hub-tsei.vercel.app/
 
+## 🚀 Live Demo
 🔗 https://raquelgpesqueira.github.io/hub-tsei/
+
+
