@@ -24,4 +24,4 @@ This repository contains an original study workbench and curated syllabus notes 
 
 ## 🚀 Live Demo
 
-🔗 https://<tu-usuario-o-org>.github.io/<nombre-del-repo>/
+🔗 raquelgpesqueira.github.io/hub-tsei/
