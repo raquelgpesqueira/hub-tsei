@@ -104,11 +104,9 @@ body.recall-mode .recall.revealed {
     break-inside: avoid;
   }
 
+}
 
 
-
-
-   
 .tutor-fab {
   position: fixed !important;
   top: 50% !important;
@@ -160,7 +158,5 @@ body.recall-mode .recall.revealed {
     width: calc(100vw - 1.7rem);
     max-height: calc(100vh - 9.5rem);
   }
-}
-
    
 }
