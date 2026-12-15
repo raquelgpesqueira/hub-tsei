@@ -86,7 +86,7 @@ class TutorChatController {
     );
   }
 
-  _bindEvents() {
+_bindEvents() {
     this.modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         this.setMode(btn.dataset.mode);
@@ -107,6 +107,13 @@ class TutorChatController {
       this.history = [];
       this.elMessages.innerHTML = "";
       this.appendMessage("assistant", "Historial limpiado. ¿Qué revisamos?");
+    });
+
+    this.elInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        this.elForm?.requestSubmit();
+      }
     });
 
     this.elForm?.addEventListener("submit", async (e) => {
