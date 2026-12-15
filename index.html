@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab TSEI · Hub Técnico de Estudio (8 Asignaturas)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#1d4ed8',
+              700: '#1e3a8a',
+              800: '#172554',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+    }
+    html.dark body {
+      background-color: #020617;
+      color: #f1f5f9;
+      background-image: radial-gradient(#1e293b 0.8px, transparent 0.8px);
+    }
+    .lab-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    html.dark .lab-card {
+      background: #0f172a;
+      border-color: #334155;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .lab-header {
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    html.dark .lab-header {
+      background-color: #1e293b;
+      border-bottom-color: #334155;
+    }
+    /* Modo Autoevaluación */
+    body.recall-mode .recall {
+      background-color: #1e293b;
+      color: transparent !important;
+      border-radius: 0.25rem;
+      padding: 0 0.35rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    html.dark body.recall-mode .recall {
+      background-color: #3b82f6;
+    }
+    body.recall-mode .recall:hover {
+      background-color: #334155;
+    }
+    body.recall-mode .recall.revealed {
+      background-color: #dbeafe;
+      color: #1e3a8a !important;
+      user-select: auto;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Estilos limpios para impresión / PDF */
+    @media print {
+      header, aside, #searchResultsBar, #quizModal, .no-print { display: none !important; }
+      body { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
+      main { grid-column: span 12 / span 12 !important; }
+      .section-body { display: block !important; }
+      .lab-card { border: 1px solid #94a3b8 !important; box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR FIJA -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-300 dark:border-slate-800 shadow-xs">
+    <div class="max-w-[1460px] mx-auto px-3 sm:px-6">
+      <!-- Fila Superior -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-2.5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100" aria-label="Abrir índice">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="w-8 h-8 rounded bg-navy-700 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight shrink-0">
+            TSEI
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">Lab Técnico de Apuntes · CFGS Educación Infantil</h1>
+            <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">8 Módulos · Temario Auditado + DevQuiz-Hub Integrado</p>
+          </div>
+        </div>
+
+        <!-- Herramientas Globales -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full lg:w-auto justify-end">
+          <div class="relative flex-1 sm:flex-initial sm:w-60">
+            <input id="searchInput" type="search" placeholder="Buscar (atajo /): autor, ley, fecha..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-navy-600 focus:bg-white dark:focus:bg-slate-800" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+            </svg>
+          </div>
+
+          <button id="toggleAllBtn" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+            Contraer todo
+          </button>
+
+          <button id="recallBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800">
+            <span id="recallIndicator" class="w-2 h-2 rounded-full bg-slate-400"></span>
+            <span>Autoevaluación</span>
+          </button>
+
+          <button id="revealAllRecallBtn" type="button" class="hidden px-2 py-1.5 text-xs font-mono rounded border border-blue-300 bg-blue-50 text-navy-800 hover:bg-blue-100">
+            Revelar claves
+          </button>
+
+          <button id="darkModeBtn" type="button" title="Cambiar tema claro/oscuro" class="p-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+            <span id="darkModeIcon" class="font-mono text-xs">☾</span>
+          </button>
+
+          <button id="printBtn" type="button" title="Imprimir o guardar en PDF" class="hidden sm:inline-flex px-2.5 py-1.5 text-xs font-mono rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">
+            PDF
+          </button>
+
+          <button id="openQuizBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded bg-navy-700 text-white hover:bg-navy-800 shadow-xs">
+            <span>Cuestionario DevQuiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila Inferior: Pestañas de las 8 Asignaturas -->
+      <nav id="subjectTabs" role="tablist" class="flex items-center gap-1.5 overflow-x-auto py-2 no-scrollbar" aria-label="Asignaturas"></nav>
+    </div>
+  </header>
+
+  <!-- BANNER DE RESULTADOS DE BÚSQUEDA -->
+  <div id="searchResultsBar" class="hidden bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800 px-4 py-2 text-xs">
+    <div class="max-w-[1460px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div id="searchSummary" class="font-mono text-amber-950 dark:text-amber-200"></div>
+      <div id="searchCrossLinks" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="max-w-[1460px] w-full mx-auto px-3 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- SIDEBAR IZQUIERDO (Desktop fijo + Drawer Móvil) -->
+    <aside id="sidebarDrawer" class="fixed inset-0 z-50 bg-slate-900/50 hidden lg:block lg:static lg:bg-transparent lg:col-span-3 lg:sticky lg:top-28">
+      <div class="w-80 max-w-[85vw] lg:w-full h-full lg:h-auto bg-white dark:bg-slate-900 lg:bg-transparent overflow-y-auto p-4 lg:p-0 space-y-4">
+        <div class="flex items-center justify-between lg:hidden pb-2 border-b border-slate-200 dark:border-slate-700">
+          <span class="font-mono text-xs font-bold uppercase text-slate-700 dark:text-slate-200">Índice de Navegación</span>
+          <button id="closeMobileMenuBtn" type="button" class="p-1.5 rounded border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300">✕</button>
+        </div>
+
+        <!-- Progreso Global y de Asignatura + Backup JSON -->
+        <div class="lab-card p-4 space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-mono font-semibold uppercase text-slate-500 dark:text-slate-400">Progreso Global (8 Mód.)</span>
+              <span id="globalProgressText" class="font-mono font-bold text-navy-700 dark:text-blue-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="globalProgressBar" class="h-full bg-navy-700 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span id="subjectProgressLabel" class="font-mono font-semibold text-slate-700 dark:text-slate-300">Progreso Asignatura</span>
+              <span id="subjectProgressText" class="font-mono font-bold text-emerald-700 dark:text-emerald-400">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div id="subjectProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] font-mono">
+            <button id="exportProgressBtn" type="button" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">
+              Exportar JSON
+            </button>
+            <label class="px-2 py-1 rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer">
+              Importar JSON
+              <input id="importProgressInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Índice Anclado Dinámico -->
+        <div class="lab-card overflow-hidden">
+          <div class="lab-header px-4 py-2.5 flex items-center justify-between">
+            <span id="sidebarSubjectCode" class="font-mono text-xs font-bold uppercase text-navy-700 dark:text-blue-400">DSA · ÍNDICE</span>
+            <span class="text-[10px] font-mono text-slate-500">ANCLAS</span>
+          </div>
+          <nav id="sidebarAnchors" class="p-3 space-y-2.5 text-xs"></nav>
+        </div>
+
+        <!-- Ficha de Auditoría -->
+        <div class="lab-card p-3.5 bg-slate-50 dark:bg-slate-900/80 text-[11px] text-slate-600 dark:text-slate-400 space-y-1">
+          <div class="font-mono font-bold text-slate-800 dark:text-slate-200">CONTROL DE FIDELIDAD</div>
+          <p>Volcado textual íntegro de los temarios oficiales (DSA, DASP, ECO, HHSS, IFAM, IPE II, SASP) + módulo <strong>Inglés</strong> conectado directamente con tus 8 repositorios en <strong>DevQuiz-Hub</strong>.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DE CONTENIDO DINÁMICO -->
+    <main id="mainContent" class="lg:col-span-9 space-y-6"></main>
+  </div>
+
+  <!-- MODAL DUAL DE CUESTIONARIO (DEVQUIZ OFICIAL EMBEBIDO + TEST RÁPIDO) -->
+  <div id="quizModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="lab-header px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span id="quizModalBadge" class="text-[11px] font-mono font-bold uppercase text-navy-700 dark:text-blue-400">DEVQUIZ-HUB</span>
+          <h2 id="quizModalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Evaluación por Asignatura</h2>
+        </div>
+
+        <!-- Selector entre Cuestionario Oficial DevQuiz-Hub y Repaso Express -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded border border-slate-300 dark:border-slate-700 overflow-hidden text-xs font-mono">
+            <button id="tabOfficialQuiz" type="button" class="px-2.5 py-1 bg-navy-700 text-white font-semibold">
+              Cuestionario Oficial (DevQuiz)
+            </button>
+            <button id="tabQuickQuiz" type="button" class="px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50">
+              Test Express (3 preg.)
+            </button>
+          </div>
+          <a id="externalQuizLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200 hover:bg-slate-100"
+            title="Abrir cuestionario en pestaña nueva">
+            Nueva pestaña ↗
+          </a>
+          <button id="closeQuizBtn" type="button" class="px-2.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200 hover:bg-slate-100">
+            Cerrar ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista 1: Cuestionario Oficial Embebido desde devquiz-hub.github.io -->
+      <div id="officialQuizContainer" class="flex-1 flex flex-col bg-slate-100 dark:bg-slate-950">
+        <iframe id="officialQuizIframe" title="Cuestionario Oficial DevQuiz-Hub" class="w-full flex-1 border-0" loading="lazy"></iframe>
+      </div>
+
+      <!-- Vista 2: Test Rápido Local -->
+      <div id="quickQuizContainer" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div id="quizModalBody" class="p-5 overflow-y-auto space-y-5 text-xs flex-1"></div>
+        <div class="lab-header px-5 py-3 flex items-center justify-between">
+          <span id="quizScoreText" class="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">Responde las preguntas para verificar tu dominio.</span>
+          <button id="resetQuizBtn" type="button" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold hover:bg-slate-50">Reiniciar Test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // REPOSITORIO INTEGRAL Y AUDITADO DE LOS 8 MÓDULOS (TSEI + DEVQUIZ-HUB)
+    // =========================================================================
+    const SYLLABUS = {
+      dsa: {
+        code: 'DSA',
+        name: 'Desarrollo Psicoafectivo',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-dsa/',
+        topics: [
+          {
+            id: 'dsa-t1',
+            number: 'TEMA 1',
+            title: 'El desarrollo afectivo de 0 a 6 años (EIN_DSA01)',
+            visualSvg: `
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">LÍNEA CRONOLÓGICA EVOLUTIVA (0–6 AÑOS)</div>
+                  <svg viewBox="0 0 560 190" class="w-full h-auto">
+                    <line x1="20" y1="30" x2="540" y2="30" stroke="#1e3a8a" stroke-width="2.5"/>
+                    <circle cx="55" cy="30" r="5" fill="#1d4ed8"/><text x="55" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">0-12m</text>
+                    <circle cx="195" cy="30" r="5" fill="#1d4ed8"/><text x="195" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">1-2a</text>
+                    <circle cx="345" cy="30" r="5" fill="#1d4ed8"/><text x="345" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">2-3a</text>
+                    <circle cx="490" cy="30" r="5" fill="#1d4ed8"/><text x="490" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">3-6a</text>
+                    <rect x="10" y="45" width="130" height="135" rx="4" fill="#fff" stroke="#cbd5e1"/>
+                    <text x="16" y="61" font-family="Inter" font-size="9" font-weight="bold" fill="#0f172a">Bowlby / Emoción</text>
+                    <text x="16" y="75" font-family="Inter" font-size="8.5" fill="#334155">• 0-6m: Preapego</text>
+                    <text x="16" y="88" font-family="Inter" font-size="8.5" fill="#334155">• 2-4m: Alegría, cólera</text>
+                    <text x="16" y="101" font-family="Inter" font-size="8.5" fill="#334155">• ~5m: Miedo</text>
+                    <text x="16" y="114" font-family="Inter" font-size="8.5" fill="#334155">• 6-8m: Formación apego</text>
+                    <text x="16" y="127" font-family="Inter" font-size="8.5" fill="#334155">• 8m: Ref. social + ansiedad</text>
+                    <text x="16" y="140" font-family="Inter" font-size="8.5" fill="#334155">• Freud: Fase Oral (0-1a)</text>
+
+                    <rect x="148" y="45" width="130" height="135" rx="4" fill="#fff" stroke="#cbd5e1"/>
+                    <text x="154" y="61" font-family="Inter" font-size="9" font-weight="bold" fill="#0f172a">1 a 2 años</text>
+                    <text x="154" y="75" font-family="Inter" font-size="8.5" fill="#334155">• 8-18m: Apego definido</text>
+                    <text x="154" y="88" font-family="Inter" font-size="8.5" fill="#334155">• ~18m: Vergüenza, pudor,</text>
+                    <text x="154" y="99" font-family="Inter" font-size="8.5" fill="#334155">  orgullo (autoconscientes)</text>
+                    <text x="154" y="112" font-family="Inter" font-size="8.5" fill="#334155">• 18-24m: Relación recíproca</text>
+                    <text x="154" y="125" font-family="Inter" font-size="8.5" fill="#334155">• Piaget: Sensoriomotor</text>
+                    <text x="154" y="138" font-family="Inter" font-size="8.5" fill="#334155">• Freud: Fase Anal (1-3a)</text>
+
+                    <rect x="286" y="45" width="130" height="135" rx="4" fill="#fff" stroke="#cbd5e1"/>
+                    <text x="292" y="61" font-family="Inter" font-size="9" font-weight="bold" fill="#0f172a">2 a 3 años</text>
+                    <text x="292" y="75" font-family="Inter" font-size="8.5" fill="#334155">• Piaget (~2a): Lenguaje</text>
+                    <text x="292" y="88" font-family="Inter" font-size="8.5" fill="#334155">  amplía expresión afectiva</text>
+                    <text x="292" y="101" font-family="Inter" font-size="8.5" fill="#334155">• Wallon (0-3a): Yo / No-yo</text>
+                    <text x="292" y="114" font-family="Inter" font-size="8.5" fill="#334155">• Rabietas: normales 1-3a</text>
+                    <text x="292" y="127" font-family="Inter" font-size="8.5" fill="#334155">• Erikson (1,5-3a): Autonomía</text>
+                    <text x="292" y="138" font-family="Inter" font-size="8.5" fill="#334155">  vs. vergüenza y duda</text>
+
+                    <rect x="424" y="45" width="128" height="135" rx="4" fill="#fff" stroke="#cbd5e1"/>
+                    <text x="430" y="61" font-family="Inter" font-size="9" font-weight="bold" fill="#0f172a">3 a 6 años</text>
+                    <text x="430" y="75" font-family="Inter" font-size="8.5" fill="#334155">• Wallon: Personalismo</text>
+                    <text x="430" y="88" font-family="Inter" font-size="8.5" fill="#334155">  (Oposición, Gracia 3-4a,</text>
+                    <text x="430" y="99" font-family="Inter" font-size="8.5" fill="#334155">   Imitación 4-5a)</text>
+                    <text x="430" y="112" font-family="Inter" font-size="8.5" fill="#334155">• Freud: Fálica (Edipo/Electra)</text>
+                    <text x="430" y="125" font-family="Inter" font-size="8.5" fill="#334155">• Piaget: Preoperacional</text>
+                    <text x="430" y="138" font-family="Inter" font-size="8.5" fill="#334155">• ~4a: Remiten rabietas</text>
+                  </svg>
+                </div>
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">SISTEMAS DE CONDUCTA DE BOWLBY Y PREVALENCIA AINSWORTH (1970)</div>
+                  <svg viewBox="0 0 560 190" class="w-full h-auto">
+                    <rect x="10" y="10" width="255" height="170" rx="5" fill="#fff" stroke="#93c5fd"/>
+                    <text x="20" y="28" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" fill="#1e3a8a">4 SISTEMAS DE BOWLBY</text>
+                    <text x="20" y="48" font-family="Inter" font-size="9" fill="#0f172a">1. Conductas de apego (proximidad)</text>
+                    <text x="20" y="72" font-family="Inter" font-size="9" fill="#0f172a">2. Exploración (inverso al apego)</text>
+                    <text x="20" y="96" font-family="Inter" font-size="9" fill="#0f172a">3. Miedo a extraños (+apego, -explor.)</text>
+                    <text x="20" y="120" font-family="Inter" font-size="9" fill="#0f172a">4. Sistema afiliativo (interés social)</text>
+                    <text x="20" y="152" font-family="Inter" font-size="8.5" fill="#475569">Base de seguridad para explorar el entorno.</text>
+
+                    <rect x="278" y="10" width="272" height="170" rx="5" fill="#fff" stroke="#93c5fd"/>
+                    <text x="288" y="28" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" fill="#1e3a8a">SITUACIÓN DEL EXTRAÑO (AINSWORTH)</text>
+                    <rect x="288" y="42" width="175" height="18" rx="3" fill="#1d4ed8"/><text x="468" y="54" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">65-70% Seguro</text>
+                    <rect x="288" y="70" width="55" height="18" rx="3" fill="#64748b"/><text x="348" y="82" font-family="JetBrains Mono" font-size="9" fill="#334155">20% Inseg. Evasivo</text>
+                    <rect x="288" y="98" width="40" height="18" rx="3" fill="#d97706"/><text x="334" y="110" font-family="JetBrains Mono" font-size="9" fill="#92400e">10-15% Ambivalente</text>
+                    <rect x="288" y="126" width="32" height="18" rx="3" fill="#dc2626"/><text x="326" y="138" font-family="JetBrains Mono" font-size="9" fill="#991b1b">10-12% Desorganizado</text>
+                    <text x="288" y="164" font-family="Inter" font-size="8.5" fill="#475569">16 conductas de apego seguro tipificadas.</text>
+                  </svg>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'dsa-t1-s1',
+                title: '1. Conceptos básicos y diferenciación de procesos evolutivos',
+                html: `
+                  <ul class="space-y-1.5 mb-3">
+                    <li><strong>Temperamento:</strong> Rasgo esencial que determina la respuesta emocional y su intensidad ante la interacción con el mundo exterior. No es permanente; la respuesta emocional se modela según las reacciones de los cuidadores (atención, ánimos, riñas).</li>
+                    <li><strong>Afectividad:</strong> Conjunto de manifestaciones psíquicas y conductuales de agrado y desagrado expresadas mediante emociones y sentimientos.</li>
+                    <li><strong>Marco legal (<span class="recall">LOE, art. 13-d</span>):</strong> Establece como objetivo de la Educación Infantil contribuir a desarrollar en niños y niñas las capacidades que les permitan desarrollar sus capacidades afectivas (novedad respecto a LOCE y LOGSE).</li>
+                  </ul>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono text-slate-800 dark:text-slate-100">
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Concepto</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Definición</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Rasgos clave</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold">Crecimiento</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Cambios físicos a lo largo de la vida (estatura, peso, perímetro torácico y craneal).</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Observable, medible y cuantificable (aumento de tamaño y cambio de proporciones). Más rápido en los 3 primeros años. Factores: herencia genética, alimentación, medioambiente, metabolismo.</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold">Maduración</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Cambios biológicos que afectan a la estructura y funcionamiento de las células.</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Sigue un calendario madurativo similar entre personas (con variaciones). Requiere estímulos suficientes del medio; un medio pobre causa retraso madurativo y afecta al equilibrio psíquico.</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold">Desarrollo</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Cambios psicológicos que llevan gradualmente a las funciones superiores exclusivas del ser humano (lenguaje, atención, memoria).</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Resultado de la interacción entre factores biológicos y sociales (entorno humano).</td>
+                        </tr>
+                        <tr>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2 font-bold">Aprendizaje</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Adquisición de conocimientos mediante el estudio o la experiencia, asimilándose y modificando la forma de actuar o pensar.</td>
+                          <td class="border border-slate-300 dark:border-slate-700 px-3 py-2">Varía en modo y velocidad según: capacidades del sujeto, características del entorno y relaciones sociales.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'dsa-t1-s2',
+                title: '2. Teorías explicativas del desarrollo afectivo (Piaget, Wallon, Freud, Bowlby)',
+                html: `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 font-mono">Jean Piaget</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Relación cognitivo-afectiva:</strong> Ambos desarrollos buscan la adaptación al medio y evolucionan del egocentrismo a la socialización.</li>
+                        <li><strong>Mecanismo de equilibrio:</strong> Una necesidad genera un desequilibrio interior → el sujeto actúa para remediarlo mediante <span class="recall">asimilación</span> (incorporar la situación nueva) y <span class="recall">acomodación</span> (ajustar sus estructuras mentales) → alcanza un equilibrio más sólido.</li>
+                        <li><strong>Hito clave (~2 años):</strong> La aparición del lenguaje amplía la expresión de sentimientos y el repertorio afectivo hacia sí mismo y hacia los demás.</li>
+                        <li><strong>Periodo sensoriomotor (0 a 2 años):</strong> Ligado a la constancia del objeto (diferenciarse de los demás individuos y objetos). Al nacer hay egocentrismo centrado en el propio cuerpo (busca agrado, evita desagrado); después surge la imitación y el vínculo afectivo.</li>
+                        <li><strong>Periodo preoperacional (2 a 6 años):</strong> La capacidad de representación permite tener en cuenta el objeto afectivo incluso en su ausencia. Cambios afectivos: afianzamiento del lenguaje para verbalizar emociones y sentimientos; persistencia del egocentrismo (incapacidad de adoptar el punto de vista ajeno); y <strong>generalización</strong> (tomar una característica significativa de una persona o cosa como el todo de esa persona o cosa).</li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 font-mono">Henri Wallon</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Premisa:</strong> El niño es un ser social desde que nace; la conciencia se construye socialmente mediante la <span class="recall">simbiosis afectiva</span>.</li>
+                        <li><strong>4 factores de evolución psicológica:</strong> <span class="recall">La emoción, el otro, el medio</span> (físico, químico, biológico y social) y <span class="recall">el movimiento</span> (acción y actividad).</li>
+                        <li><strong>Etapa o periodo sensoriomotor (0 a 3 años):</strong> Adquisición de la capacidad de diferenciar entre el «yo» y el «no-yo» (sus acciones frente a las de los demás; conciencia de lo mío, lo suyo, lo tuyo).</li>
+                        <li><strong>Etapa del personalismo (3 a 6 años):</strong> Consta de 3 fases consecutivas:
+                          <ol class="list-decimal pl-4 mt-1 space-y-0.5">
+                            <li><em>Fase de oposición:</em> Reafirmación del «yo» descubierto oponiéndose a los demás; uso de pronombres personales en primera persona (abandona la tercera persona).</li>
+                            <li><em>Fase de gracia (3–4 años):</em> Busca garantizar el afecto seduciendo mediante gestos, palabras y acciones («¡mirad lo que hago!»).</li>
+                            <li><em>Fase de imitación de los modelos adultos (4–5 años):</em> Imita las características de personas admiradas para lograr aprobación y afecto, derivando en identificación.</li>
+                          </ol>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 font-mono">Sigmund Freud</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Premisas:</strong> Las experiencias de la primera infancia condicionan la personalidad adulta. Liga el desarrollo socioafectivo al desarrollo de la sexualidad.</li>
+                        <li><strong>Fase oral (0 a 1 año):</strong> Zona de placer en la boca (succión y posterior mordedura del pecho). La frustración provoca fijación; la satisfacción permite avanzar.</li>
+                        <li><strong>Fase anal (1 a 3 años):</strong> Zona de placer en el ano, ligada a las normas de control de esfínteres (normas excesivamente estrictas o tolerantes generan fijaciones o regresiones).</li>
+                        <li><strong>Fase fálica (3 a 6 años):</strong> Descubrimiento de los órganos genitales y diferenciación de sexos. Atracción hacia el progenitor del sexo opuesto: <span class="recall">complejo de Edipo</span> (niños) y <span class="recall">complejo de Electra</span> (niñas).</li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 font-mono">John Bowlby</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Premisa:</strong> Formulación de la <strong>Teoría del apego</strong> (necesidad humana de lazos afectivos seguros con cuidadores). El bebé nace con conductas reflejas (succión, sonrisas reflejas, balbuceo, necesidad de ser acunado, llanto) para provocar respuestas del cuidador, mantener proximidad y usar al cuidador como base de seguridad para explorar.</li>
+                        <li><strong>4 sistemas de conducta interrelacionados:</strong>
+                          <ol class="list-decimal pl-4 mt-1 space-y-0.5">
+                            <li><em>Sistema de conductas de apego:</em> Sonrisas, lloros y contactos táctiles para mantener proximidad y contacto con la figura de apego.</li>
+                            <li><em>Sistema de exploración:</em> Inversamente proporcional al anterior (al activarse conductas de apego, disminuye la exploración del entorno).</li>
+                            <li><em>Sistema de miedo a los extraños:</em> Ante un extraño, baja la exploración y suben las conductas de apego.</li>
+                            <li><em>Sistema afiliativo:</em> Interés por relacionarse con otras personas, incluso sin vínculo afectivo previo.</li>
+                          </ol>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                `
+              },
+              {
+                id: 'dsa-t1-s3',
+                title: '3. Componentes del desarrollo afectivo: Apego, Sentimientos/Emociones y Autoconcepto/Autoestima',
+                html: `
+                  <div class="space-y-3">
+                    <p><strong>Definición y relevancia del apego:</strong> Vínculo afectivo intenso del bebé con padres o cuidadores para buscar y mantener proximidad ante amenazas, proporcionando seguridad emocional (ser aceptado y protegido incondicionalmente), determinada por la accesibilidad y capacidad de respuesta de la figura de apego. Se inicia en el primer año de vida (con los primeros desplazamientos) e influye en las relaciones sociales futuras, aunque no es irreversible ni determinante.</p>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                        <thead>
+                          <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                            <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Tipo de apego (Ainsworth y Bell, 1970)</th>
+                            <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Prevalencia</th>
+                            <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Presencia figura apego</th>
+                            <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Ante separación</th>
+                            <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">En el reencuentro</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Apego seguro</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-mono"><span class="recall">65–70 %</span></td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Explora activamente usándola como base segura.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Ansiedad y temor; llora y detiene la exploración.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Busca contacto físico, se calma fácilmente y retoma la exploración.</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Apego inseguro evasivo</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-mono"><span class="recall">20 %</span></td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Muestra independencia y escaso interés por la figura.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">No muestra ansiedad ni intranquilidad.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">No busca acercamiento; si la madre busca contacto, lo rechaza.</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Apego inseguro de oposición o ambivalente</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-mono"><span class="recall">10–15 %</span></td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Sin interés por explorar; preocupado por el paradero de la madre.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Lo pasa mal al salir la madre.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Ambivalencia: oscila entre irritación, resistencia al contacto y búsqueda de contacto; difícil consuelo.</td>
+                          </tr>
+                          <tr>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Apego inseguro desorganizado o ansioso (posterior)</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-mono"><span class="recall">10–12 %</span></td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Desorientado; se acerca evitando el contacto visual.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Conductas confusas y desorganizadas.</td>
+                            <td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Conductas confusas de aproximación y alejamiento. Asociado a abandono, maltrato físico y ciclos de protección/rechazo/agresión.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                        <strong class="block text-slate-900 dark:text-white mb-1">16 conductas de apego seguro (Mary Ainsworth):</strong>
+                        <ol class="list-decimal pl-4 space-y-0.5">
+                          <li>Lloro diferencial (llora si no lo coge la figura de apego y se calma con ella).</li>
+                          <li>Sonrisa diferencial.</li>
+                          <li>Vocalización diferencial.</li>
+                          <li>Orientación visomotriz (mantiene contacto con la mirada a distancia).</li>
+                          <li>Respuestas de saludo (sonrisa y excitación al aparecer la figura).</li>
+                          <li>Saludo tendiendo los brazos.</li>
+                          <li>Saludo aplaudiendo.</li>
+                          <li>Llanto cuando la figura de apego se aleja.</li>
+                          <li>Trepar a la figura de apego (explorando su persona o ropas).</li>
+                          <li>Seguimiento (intenta seguirla al gatear).</li>
+                          <li>Esconder la cara en el regazo de la figura de apego.</li>
+                          <li>Asirse (agarrarse con fuerza en brazos ante algún recelo).</li>
+                          <li>Acercamiento por locomoción (gatear deprisa hacia ella tras el saludo).</li>
+                          <li>Abrazos y besos.</li>
+                          <li>Exploración desde la figura de apego como base segura.</li>
+                          <li>Carrera hacia la figura de apego en momentos de peligro.</li>
+                        </ol>
+                      </div>
+                      <div class="space-y-3">
+                        <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                          <strong class="block text-slate-900 dark:text-white mb-1">4 fases de formación del apego (teoría etológica de Bowlby):</strong>
+                          <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>Fase de preapego (0 a 6 meses):</strong> Reconoce voz y olor de la madre/cuidador y prefiere rostros humanos, pero aún no hay vínculo real ni ansiedad ante extraños.</li>
+                            <li><strong>Fase de formación del apego (6 a 8 meses):</strong> Prefiere a personas familiares con interacción privilegiada (sonrisas, vocalizaciones, lloros diferenciales), pero aún no rechaza a desconocidos.</li>
+                            <li><strong>Fase de apego bien definido (8 a 18 meses):</strong> Aparece ansiedad por separación y miedo a los extraños; comprende que la figura de apego sigue existiendo aunque no esté presente.</li>
+                            <li><strong>Fase de formación de una relación recíproca (18 a 24 meses):</strong> La interacción evoluciona gracias a las nuevas capacidades cognitivas y lingüísticas.</li>
+                          </ul>
+                        </div>
+                        <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                          <strong class="block text-slate-900 dark:text-white mb-1">Sentimientos, emociones, autoconcepto y autoestima:</strong>
+                          <p class="mb-1"><strong>Emociones vs. Sentimientos:</strong> Emociones son estados afectivos intensos y subjetivos, de corta duración y valor adaptativo ante estímulos externos. Sentimientos son estados afectivos más estables y complejos, de desarrollo más tardío y carácter representativo (asociados a recuerdos e ideas). Orden de aparición: primero hacia sí mismo (autoestima) y después hacia los demás (amistad).</p>
+                          <p class="mb-1"><strong>Cronología (0–3 años):</strong> Nacimiento (sonrisa, interés, asco, malestar); 2–4 meses (alegría, cólera, sorpresa, tristeza); ~5 meses (miedo); 4–7 meses (interpretación de expresiones de otros); 8 meses (referencia social); ~18 meses (emociones autoconscientes: vergüenza, pudor, orgullo); 0–3 años (regulación emocional guiada por cuidadores, reglas de expresión y empatía temprana).</p>
+                          <p><strong>Conocimiento de sí mismo:</strong> <em>Autoconcepto</em> (contenido: características o atributos concretos y observables en infantil) y <em>Autoestima</em> (valoración subjetiva o enjuiciamiento del autoconcepto). Dependen del ambiente familiar/social y requieren consideración positiva, aceptación y confianza de personas significativas.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `
+              },
+              {
+                id: 'dsa-t1-s4',
+                title: '4. Conflictos más frecuentes del desarrollo afectivo y 5. Papel de la escuela y periodo de adaptación',
+                html: `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 space-y-1.5">
+                      <h4 class="font-bold text-slate-900 dark:text-white">Conflictos frecuentes</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Regresiones:</strong> Reaparición de conductas propias de etapas evolutivas anteriores ya superadas (volver a pedir chupete, pérdida del control de esfínteres, mayor agresividad).</li>
+                        <li><strong>Celos:</strong> Respuesta evolutiva normal ante una experiencia percibida de pérdida de afectividad y atención. Se consideran patológicos (requiriendo tratamiento especializado) cuando afectan gravemente a la autoestima, al rendimiento escolar y a las relaciones sociales y afectivas.</li>
+                        <li><strong>Rabietas:</strong> Comportamientos coléricos (llorar, gritar, tirarse al suelo, dar patadas, quitarse la ropa) que expresan frustración al no poder hacer o conseguir algo deseado. Normales entre <span class="recall">1 y 3 años</span>; tienden a desaparecer hacia los <span class="recall">4 años</span>. Facilitadores: falta de sueño, hambre, incomodidad (ej. pañal sucio) o enfermedad.</li>
+                        <li><strong>Pautas ante rabietas:</strong> Evitar desencadenantes evitables; normas razonables, claras y coherentes entre cuidadores; mantener límites firmes sin variarlos según humor adulto; no reforzar conductas disruptivas; enseñar a verbalizar sentimientos; ofrecer elección entre opciones disponibles; avisar con antelación antes de cambiar una rutina.</li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 space-y-1.5">
+                      <h4 class="font-bold text-slate-900 dark:text-white">Papel de la escuela, educador/a y periodo de adaptación</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Marco normativo (<span class="recall">RD 1630/2006, de 29 de diciembre</span>):</strong> Enseñanzas mínimas del 2.º ciclo de EI; métodos basados en experiencias, actividades y juego en ambiente de afecto y confianza para potenciar autoestima e integración social.</li>
+                        <li><strong>Rol del TSEI:</strong> Satisfacer necesidades emocionales mediante contacto íntimo y cara a cara en rutinas (pañal, comida), escucha atenta, afecto y coordinación fluida con familias.</li>
+                        <li><strong>Periodo de adaptación:</strong> Causado por primera separación prolongada e ingreso en grupo nuevo. Manifestaciones: psicosomáticas (erupciones cutáneas, alteraciones de sueño, alimentación o esfínteres, vómitos, trastornos respiratorios), llantos habituales, uso del espacio (aislamiento vs. desplazamiento libre), actitud hacia materiales/objetos de apego y relación con el cuidador/a (indiferencia, agresividad, rechazo al consuelo o dependencia total).</li>
+                        <li><strong>Evolución, familias y evaluación:</strong> Proceso no lineal (posible rechazo tardío o retrocesos tras faltas). Superado cuando participa y establece relación relajada y espontánea. Adaptación simultánea de familias. Incorporación paulatina en número y tiempo (1–2 h diarias, del día 1 al 4). Evaluación: entrevista/cuestionario inicial y cuestionario final.</li>
+                      </ul>
+                    </div>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'dsa-t2',
+            number: 'TEMA 2',
+            title: 'El desarrollo social de 0 a 6 años (EIN_DSA02)',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">PERSPECTIVA ECOLÓGICA DE URIE BRONFENBRENNER (1987) Y ESTADIOS DE ERIK ERIKSON</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                  <svg viewBox="0 0 420 210" class="w-full h-auto">
+                    <ellipse cx="210" cy="105" rx="200" ry="96" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+                    <text x="210" y="23" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="bold" fill="#1e3a8a">MACROSISTEMA (Valores, leyes, cultura, economía)</text>
+                    <ellipse cx="210" cy="112" rx="155" ry="73" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="210" y="53" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="bold" fill="#1e40af">EXOSISTEMA (Trabajo padres, amigos familia)</text>
+                    <ellipse cx="210" cy="118" rx="112" ry="52" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+                    <text x="210" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="bold" fill="#1d4ed8">MESOSISTEMA (Interrelación hogar-escuela-barrio)</text>
+                    <ellipse cx="210" cy="124" rx="68" ry="30" fill="#1d4ed8"/>
+                    <text x="210" y="121" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="bold" fill="#ffffff">MICROSISTEMA</text>
+                    <text x="210" y="133" text-anchor="middle" font-family="Inter" font-size="7.5" fill="#eff6ff">Familia · Escuela · Club</text>
+                  </svg>
+                  <div class="space-y-2 text-xs text-slate-800">
+                    <div class="p-2.5 bg-white rounded border border-slate-200">
+                      <strong class="text-navy-700 font-mono">1. Infancia (0 – ~1,5 años):</strong> Confianza frente a desconfianza (relación con persona materna, calor y cuidados).
+                    </div>
+                    <div class="p-2.5 bg-white rounded border border-slate-200">
+                      <strong class="text-navy-700 font-mono">2. Primera niñez (~1,5 – 3 años):</strong> Autonomía frente a vergüenza y duda (relación paterna, desarrollo muscular y control de eliminaciones).
+                    </div>
+                    <div class="p-2.5 bg-white rounded border border-slate-200">
+                      <strong class="text-navy-700 font-mono">3. Edad del juego (~3 – 6 años):</strong> Iniciativa frente a sentimiento de culpa (relaciones con padres y hermanos; lenguaje, imaginación y motricidad; culpa excesiva puede llevar al fracaso escolar).
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'dsa-t2-s1',
+                title: '1. Concepto y 2. Teorías del desarrollo social (Vigotsky, Erikson, Bronfenbrenner)',
+                html: `
+                  <p class="mb-2"><strong>Desarrollo social:</strong> Proceso interactivo mediante el cual el niño o la niña se incorpora al grupo social en el que vive, implicando dos acciones: la necesidad de incorporación a la sociedad y la adquisición de valores, normas, roles, conocimientos y conductas propias de dicha sociedad.</p>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/50 dark:bg-slate-800/40 space-y-1">
+                      <h4 class="font-bold font-mono text-navy-700 dark:text-blue-400">Lev Vigotsky (Sociocultural)</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Funciones mentales:</strong> <em>Inferiores</em> (innatas, genéticas, ej. llorar por hambre) vs. <em>Superiores</em> (adquiridas mediante relaciones sociales, ej. llorar intencionalmente para llamar la atención).</li>
+                        <li><strong>Doble aparición:</strong> Primero a nivel social (entre personas) y luego a nivel individual (interior).</li>
+                        <li><strong>Zona de desarrollo próximo (ZDP):</strong> Distancia entre el nivel de desarrollo real (resolución individual, ej. montar en bici solo) y el nivel de desarrollo potencial (con guía de adulto o compañero más capaz).</li>
+                        <li><strong>Herramientas psicológicas:</strong> Símbolos, arte, escritura, diagramas, mapas, dibujos, signos, sistemas numéricos; la más importante es el <span class="recall">lenguaje</span>.</li>
+                        <li><strong>Mediación:</strong> Interacción con iguales + herramientas psicológicas culturales permiten desarrollar funciones mentales superiores.</li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/50 dark:bg-slate-800/40 space-y-1">
+                      <h4 class="font-bold font-mono text-navy-700 dark:text-blue-400">Erik Erikson (Psicosocial)</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li>Discípulo de Freud; otorga mayor peso a lo social/cultural que a lo biológico; describe 8 estadios psicosociales (crisis o conflictos).</li>
+                        <li><strong>Infancia (0 – ~1,5 años):</strong> Confianza vs. desconfianza (persona materna; base para futuros vínculos).</li>
+                        <li><strong>Primera niñez (~1,5 – 3 años):</strong> Autonomía vs. vergüenza y duda (persona paterna; control de eliminaciones lento e inestable).</li>
+                        <li><strong>Edad del juego (~3 – 6 años):</strong> Iniciativa vs. sentimiento de culpa (padres y hermanos; culpa por violar normas puede derivar en fracaso escolar).</li>
+                        <li>La coordinación familia-centro favorece crecimiento, autoconcepto positivo y empatía.</li>
+                      </ul>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/50 dark:bg-slate-800/40 space-y-1">
+                      <h4 class="font-bold font-mono text-navy-700 dark:text-blue-400">Urie Bronfenbrenner (1987)</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li>Interacción recíproca y bidireccional de un sujeto activo con niveles ambientales seriados:</li>
+                        <li><strong>Microsistema:</strong> Nivel más interno e inmediato (familia, escuela, club, barrio); distinguido por actividades, relaciones y roles.</li>
+                        <li><strong>Mesosistema:</strong> Interrelaciones entre dos o más entornos activos (hogar, escuela y pares del barrio).</li>
+                        <li><strong>Exosistema:</strong> Entornos donde no participa activamente pero le afectan (lugar de trabajo de padres, amigos de la familia).</li>
+                        <li><strong>Macrosistema:</strong> Creencias, actitudes, tradiciones, valores, leyes y condiciones económicas globales de la cultura; nivel más estable.</li>
+                      </ul>
+                    </div>
+                  </div>
+                `
+              },
+              {
+                id: 'dsa-t2-s2',
+                title: '3. Factores influyentes y 4. Procesos de socialización (López, 1990)',
+                html: `
+                  <p class="mb-2"><strong>3 Factores que influyen en el desarrollo social:</strong> (1) <em>Necesidades del infante</em> (protección, alimentación, higiene, vínculos afectivos, exploración y juego); (2) <em>Características del niño/a</em> generales (etapa, sexo, salud) y diferenciales (capacidades intelectuales, intereses, motivaciones, actitudes); y (3) <em>Agentes de socialización</em> (familia, escuela, iguales, medios de comunicación como TV, juguetes, libros, país, ciudad, clase social).</p>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                      <strong class="block text-navy-700 dark:text-blue-400 mb-1">Procesos mentales (conocimientos sociales)</strong>
+                      <p><strong>Reconocimiento de personas:</strong> 3–4 meses reconocen personas y diferencian interacción; 2.º semestre (frecuente en <span class="recall">8.º mes</span>) recelo/miedo a desconocidos.<br/>
+                      <strong>Reconocimiento de sí mismo:</strong> Indicios en último trimestre del 1.er año; en 2.ª mitad del 2.º año reconocen claramente su imagen y usan pronombres personales.</p>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                      <strong class="block text-navy-700 dark:text-blue-400 mb-1">Procesos conductuales</strong>
+                      <p>Aprender habilidades sociales y evitar conductas indeseables reguladas por el grupo. La educación empieza al nacer, se inicia antes de los 2 años y se desarrolla verdaderamente a partir de los 2 años. Rabietas como conflicto entre deseos infantiles y exigencias adultas: atender demandas justificadas pero no ceder a la rabieta.</p>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                      <strong class="block text-navy-700 dark:text-blue-400 mb-1">Procesos afectivos (0–6 años)</strong>
+                      <p><strong>Apego:</strong> Vínculo afectivo básico.<br/>
+                      <strong>Amistad:</strong> Antes de 2 años, parejas sin preferencia de género; después grupos mayores y preferencia por mismo sexo por intereses lúdicos (juegos motóricos/rudos en niños; tranquilos/sedentarios en niñas). Definición egocéntrica del amigo (quien presta/regala/defiende). Más ayuda/cooperación y también más peleas entre amigos.</p>
+                    </div>
+                  </div>
+                `
+              },
+              {
+                id: 'dsa-t2-s3',
+                title: '5. Conflictos del desarrollo social (Arraiz Pérez, 1994) y 6. Prevención, programas y educación incidental',
+                html: `
+                  <div class="space-y-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 bg-slate-50/50 dark:bg-slate-800/40">
+                      <h4 class="font-bold text-slate-900 dark:text-white mb-1">Trastornos por ansiedad (Garranto, 1990)</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Fobias:</strong> Miedo irracional e incontrolable con huida y síntomas somáticos (dolor de cabeza, vómitos, sudores, temblores).</li>
+                        <li><strong>Fobia escolar:</strong> Negativa a ir a la escuela por temor irracional (desea ir pero no puede, con trastornos somáticos); distinguir de absentismo escolar y de angustia de separación inicial pasajera.</li>
+                        <li><strong>Inhibición social:</strong> Escasa/nula relación con iguales, dependencia de adultos, apatía/pasividad, posible mutismo selectivo, baja agresividad habitual y falta de HHSS.</li>
+                        <li><strong>Tics:</strong> Movimientos musculares involuntarios o vocalizaciones repetidas frecuentes sin propósito aparente ni alteración neurológica.</li>
+                        <li><strong>Trastornos de funciones fisiológicas:</strong> <em>Alimentación</em> (anorexia, bulimia y pica); <em>Sueño</em> (temores, pesadillas, rituales entre 3–6 años); <em>Eliminación</em> (enuresis y encopresis: no diagnosticar antes de <span class="recall">4 o 5 años</span> y descartar causa orgánica; nocturnas/diurnas, primarias/secundarias). Consecuencias: baja autoestima, bajo rendimiento y depresión.</li>
+                      </ul>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">Socialización incorrecta y TDAH</h4>
+                        <p class="mb-1"><strong>Socialización incorrecta:</strong> Conducta agresiva (dañar objetos/personas o autolesiva) y violación de normas. Inicio habitual hacia <span class="recall">7 años en niños</span> y <span class="recall">13 años en niñas</span> (hasta 9–10 años: hablar sin permiso, molestar, oposición, pequeños hurtos, mentiras, fugas breves).</p>
+                        <p><strong>TDAH:</strong> Aparece antes de los <span class="recall">4 años</span> (identificado habitualmente al ingresar en Primaria). Tres grupos: déficit atencional (sostenida, selectiva, capacidad), actividad motriz excesiva e impulsividad (baja tolerancia a frustración, dificultad para demorar recompensas).</p>
+                      </div>
+                      <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">5 Programas de intervención y Educación Incidental</h4>
+                        <ul class="list-disc pl-4 space-y-1">
+                          <li><strong>Michelson (1983):</strong> Programa de HS (16 módulos).</li>
+                          <li><strong>Álvarez y otros (1990):</strong> Desarrollo de HS de 3 a 6 años (autonomía personal + interacción).</li>
+                          <li><strong>Villalba (1992):</strong> Habilidades socio-cognitivas para autoestima (3 módulos).</li>
+                          <li><strong>Marchago (1991):</strong> Desarrollo/mejora del autoconcepto (locus de control, lenguaje autodirigido, imagen corporal...).</li>
+                          <li><strong>Monjas (2000, Ed. CEPE):</strong> Enseñanza de Habilidades de Interacción Social (30 habilidades en 6 áreas).</li>
+                          <li><strong>Educación incidental:</strong> <em>John Dewey (1985)</em> diferencia educación incidental (unida a la vida, mediante juego, no deliberada) vs. sistemática. <em>James Hole (1860)</em> la llamó "educación social".</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 2. DASP
+      // =======================================================================
+      dasp: {
+        code: 'DASP',
+        name: 'Digitalización en los Sectores Productivos',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-dspa/',
+        topics: [
+          {
+            id: 'dasp-t1',
+            number: 'TEMA 1',
+            title: 'Digitalización en los sectores productivos',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">CRONOLOGÍA DE LA DIGITALIZACIÓN (1947 – CONECTIVIDAD UBICUA)</div>
+                <svg viewBox="0 0 880 115" class="w-full h-auto">
+                  <line x1="20" y1="45" x2="860" y2="45" stroke="#1e3a8a" stroke-width="2.5"/>
+                  <g font-family="JetBrains Mono" font-size="9" text-anchor="middle">
+                    <circle cx="45" cy="45" r="5" fill="#1d4ed8"/><text x="45" y="28" font-weight="bold" fill="#1e3a8a">1947</text><text x="45" y="65" fill="#334155">Transistor</text>
+                    <circle cx="135" cy="45" r="5" fill="#1d4ed8"/><text x="135" y="28" font-weight="bold" fill="#1e3a8a">1958</text><text x="135" y="65" fill="#334155">Circuito</text><text x="135" y="76" fill="#334155">integrado</text>
+                    <circle cx="225" cy="45" r="5" fill="#1d4ed8"/><text x="225" y="28" font-weight="bold" fill="#1e3a8a">1969</text><text x="225" y="65" fill="#334155">Internet</text>
+                    <circle cx="315" cy="45" r="5" fill="#1d4ed8"/><text x="315" y="28" font-weight="bold" fill="#1e3a8a">1971</text><text x="315" y="65" fill="#334155">1.er Micro-</text><text x="315" y="76" fill="#334155">procesador</text>
+                    <circle cx="405" cy="45" r="5" fill="#1d4ed8"/><text x="405" y="28" font-weight="bold" fill="#1e3a8a">1980s</text><text x="405" y="65" fill="#334155">PC</text>
+                    <circle cx="495" cy="45" r="5" fill="#1d4ed8"/><text x="495" y="28" font-weight="bold" fill="#1e3a8a">1990</text><text x="495" y="65" fill="#334155">WWW</text>
+                    <circle cx="585" cy="45" r="5" fill="#1d4ed8"/><text x="585" y="28" font-weight="bold" fill="#1e3a8a">2000s</text><text x="585" y="65" fill="#334155">Smartphones</text>
+                    <circle cx="675" cy="45" r="5" fill="#1d4ed8"/><text x="675" y="28" font-weight="bold" fill="#1e3a8a">2010s</text><text x="675" y="65" fill="#334155">Big Data</text>
+                    <circle cx="760" cy="45" r="5" fill="#1d4ed8"/><text x="760" y="28" font-weight="bold" fill="#1e3a8a">2020s</text><text x="760" y="65" fill="#334155">IA y ML</text>
+                    <circle cx="840" cy="45" r="5" fill="#0f766e"/><text x="840" y="28" font-weight="bold" fill="#0f766e">Futuro</text><text x="840" y="65" fill="#0f766e">IoT+BC+AR</text>
+                  </g>
+                </svg>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'dasp-t1-s1',
+                title: '1. Concepto, historia y 2. Impacto, estructura organizativa, ventajas y desafíos',
+                html: `
+                  <p class="mb-2"><strong>Digitalización:</strong> Convertir información analógica en digital (ceros y unos) para almacenarla, procesarla y transmitirla en dispositivos electrónicos, transformando procesos empresariales, modelos de negocio, formas de colaborar y dinámicas sociales.</p>
+                  <p class="mb-3"><strong>Impacto sectorial y organizativo:</strong> Eficiencia operativa (automatización, gestión inteligente, menos errores/inactividad), innovación personalizada, cadenas inteligentes de suministro (IoT, analítica, IA, trazabilidad), modelos disruptivos (economía colaborativa, suscripción, ecosistemas digitales) e interacción/UX. Impulsa estructuras flexibles y planas con equipos multidisciplinarios autónomos, cambio cultural, liderazgo transformacional, competencias digitales y medición de impacto.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Ventajas de la digitalización</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Desafíos de la digitalización</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Eficiencia operativa y mayor productividad</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Seguridad de la información (riesgo de ciberataques y brechas)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Mejora de la toma de decisiones basada en datos</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Brecha digital (entre empresas grandes/pequeñas o regiones)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Acceso a nuevos mercados sin barreras geográficas</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Cambio organizacional (resistencia interna y gestión del cambio)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Innovación en productos y servicios personalizados</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Inversión inicial (tecnología y capacitación del personal)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Mejora de la relación con el cliente y fidelización</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Regulación y cumplimiento (privacidad de datos, comercio electrónico)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'dasp-t1-s2',
+                title: '3. Entornos IT y OT: comparación, convergencia y ciberseguridad integrada',
+                html: `
+                  <p class="mb-2"><strong>IT (Tecnología de la Información)</strong> vs. <strong>OT (Tecnología de Operaciones):</strong> Nacieron de forma separada e independiente y convergen impulsados por digitalización/automatización, IoT, competencia/innovación y ciberseguridad. Requieren estrategia de ciberseguridad integrada porque las vulnerabilidades de un entorno afectan al otro.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Dimensión</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">IT (Tecnología de la Información)</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">OT (Tecnología de Operaciones)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Enfoque principal</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Procesamiento, almacenamiento y transmisión de datos e información</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Control y monitoreo de dispositivos y procesos físicos</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Objetivo de seguridad</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Integridad y confidencialidad de la información (ciberseguridad)</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Continuidad de procesos productivos e integridad de sistemas de control (seguridad operacional, física y disponibilidad)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Flexibilidad y escalabilidad</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Alta (adaptación al crecimiento e integración de nuevas tecnologías)</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Limitada (prioriza estabilidad y fiabilidad sobre adaptabilidad)</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Innovación y actualización</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Rápida adopción de nuevas tecnologías y actualizaciones</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Cautelosa, por el impacto en producción y seguridad física</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Objetivos y funciones</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Gestión de datos/información, soporte a decisiones, comunicación/colaboración, innovación tecnológica</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Control/automatización de procesos, seguridad y fiabilidad operacional, mantenimiento/gestión de activos, eficiencia energética y sostenibilidad</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-bold">Ejemplos citados</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Sistemas CRM</span> (gestión de clientes, ventas, marketing)</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Sistemas SCADA</span> (supervisión/control en tiempo real, p. ej. flujo de agua en planta de tratamiento)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'dasp-t1-s3',
+                title: '4. Departamentos, roles, herramientas IT, aplicación sectorial y 6. Competencias digitales (DigComp)',
+                html: `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 mb-1">Departamentos, Roles y Herramientas IT</h4>
+                      <p class="mb-1"><strong>Departamentos:</strong> Finanzas (ERP), RRHH (HRIS), Marketing/Ventas (CRM) e I+D.</p>
+                      <p class="mb-1"><strong>7 Roles IT:</strong> CIO / Director de TI, Administrador de Sistemas, Especialista en Seguridad de la Información, Analista de Sistemas, Desarrollador de Software, Soporte Técnico y Gestor de Proyectos IT.</p>
+                      <p><strong>Herramientas:</strong> ERP (<span class="recall">SAP ERP</span> grandes; <span class="recall">Odoo, Zoho</span> PYMES), CRM (<span class="recall">Salesforce</span> grandes; <span class="recall">HubSpot</span> PYMES), automatización marketing (Marketo; Mailchimp), colaboración (Microsoft 365, Google Workspace), IaaS/PaaS (AWS, Microsoft Azure).</p>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400 mb-1">Aplicación por sectores y Marco DigComp</h4>
+                      <p class="mb-1"><strong>Sectores:</strong> <em>Manufacturero</em> (ERP, robótica/Industria 4.0, IoT); <em>Servicios</em> (CRM, CX, IA); <em>Financiero</em> (blockchain, IA/ML, ciberseguridad); <em>Educativo</em> (LMS, AR/VR, IA); <em>Salud</em> (HIS, telemedicina, wearables/apps).</p>
+                      <p><strong>5 Áreas DigComp:</strong> (1) Búsqueda y gestión de información y datos; (2) Comunicación y colaboración; (3) Creación de contenidos digitales (copyright y licencias); (4) Seguridad (dispositivos, datos/privacidad, salud/bienestar digital, medio ambiente); (5) Resolución de problemas.</p>
+                    </div>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'dasp-t2',
+            number: 'TEMA 2',
+            title: 'Tecnologías Habilitadoras Digitales (THD)',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">LAS "5 Vs" DEL BIG DATA Y RESULTADOS CUANTITATIVOS DE INFORMES THD</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div class="grid grid-cols-5 gap-1.5 text-center">
+                    <div class="bg-navy-700 text-white p-2 rounded"><div class="font-mono font-bold">V1</div><div>Volumen</div></div>
+                    <div class="bg-navy-700 text-white p-2 rounded"><div class="font-mono font-bold">V2</div><div>Velocidad</div></div>
+                    <div class="bg-navy-700 text-white p-2 rounded"><div class="font-mono font-bold">V3</div><div>Variedad</div></div>
+                    <div class="bg-navy-700 text-white p-2 rounded"><div class="font-mono font-bold">V4</div><div>Veracidad</div></div>
+                    <div class="bg-emerald-700 text-white p-2 rounded"><div class="font-mono font-bold">V5</div><div>Valor</div></div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-slate-800">
+                    <div class="bg-white border border-slate-300 p-2 rounded"><strong class="text-emerald-700">-20% / +15%</strong><div class="text-[10px] font-sans text-slate-600">Manufactura IoT (inactividad / prod.)</div></div>
+                    <div class="bg-white border border-slate-300 p-2 rounded"><strong class="text-emerald-700">+30% / +25%</strong><div class="text-[10px] font-sans text-slate-600">Atención IA (satisfacción / retención)</div></div>
+                    <div class="bg-white border border-slate-300 p-2 rounded"><strong class="text-emerald-700">-40%</strong><div class="text-[10px] font-sans text-slate-600">Retailer Big Data (costes logísticos)</div></div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'dasp-t2-s1',
+                title: '1. Importancia y 2. Principales THD: Blockchain, IoT, IA/ML, Big Data, Cloud y Ciberseguridad',
+                html: `
+                  <div class="overflow-x-auto mb-3">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">THD</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Concepto y funcionamiento clave</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Aplicaciones</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Retos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Blockchain</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Registro distribuido, descentralizado, inmutable y seguro mediante criptografía y bloques encadenados; admite contratos inteligentes y dApps.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Finanzas (Bitcoin), trazabilidad/cadena suministro, registros médicos, transparencia gubernamental, identidades, seguros, juegos.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Escalabilidad, consumo energético y privacidad.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">IoT</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Red de dispositivos físicos interconectados (sensores, actuadores, comunicación y análisis); piedra angular de 4.ª revolución industrial.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Electrodomésticos, vehículos, manufactura, infraestructuras urbanas, medicina, agricultura y ciudades inteligentes.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Seguridad y privacidad; IIoT, IA predictiva y blockchain.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">IA y ML</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">IA: simular razonamiento, aprendizaje, percepción y lenguaje. ML: algoritmos que aprenden de datos sin reglas rígidas codificadas.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Asistentes virtuales, recomendación, vehículos autónomos, robótica, visión artificial, medicina, finanzas, chatbots.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Ética, privacidad, sesgos algorítmicos (género, raciales, estandarización), empleo y accesibilidad.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Big Data</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Volúmenes masivos (estructurados, semiestructurados y no estructurados). Herramientas: <span class="recall">Apache Hadoop, Apache Spark, NoSQL (MongoDB, Cassandra, Couchbase), Google BigQuery, Amazon Redshift, Azure Synapse</span>.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Redes sociales, transacciones online, sensores IoT, predicción, simulación, personalización.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Gestión de las 5 Vs (Volumen, Velocidad, Variedad, Veracidad, Valor).</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Cloud Computing</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Recursos computacionales por Internet ("la nube") con agilidad, escalabilidad y pago por uso.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Escalado elástico, despliegue rápido, colaboración remota, analítica e IA.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Seguridad, cumplimiento y dependencia del proveedor (<span class="recall">vendor lock-in</span>).</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Ciberseguridad</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Triple propósito: <span class="recall">integridad, confidencialidad y disponibilidad</span>. Referencias: GDPR e <span class="recall">INCIBE</span>.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Protección frente a Malware (virus, gusanos, troyanos, ransomware), Phishing/spear phishing, DoS/DDoS, brechas, MitM y Cryptojacking.</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Medidas: Firewalls, antivirus, cifrado, 2FA, VPN y arquitectura <span class="recall">Zero Trust</span>.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'dasp-t2-s2',
+                title: '3. Desarrollo de productos, sostenibilidad e impacto y 4. Aplicaciones transversales e informes',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Casos de estudio:</strong> <em>Éxitos</em>: IA en diagnóstico médico; Cloud Computing para escalado exponencial. <em>Desafíos</em>: Seguridad en IoT (ataque DDoS con dispositivos comprometidos); Ética y sesgo en IA (algoritmos de contratación).</li>
+                    <li><strong>Sostenibilidad:</strong> Aportes positivos (optimización de energía/recursos); riesgos ambientales (consumo de centros de datos y <em>e-waste</em>, contrarrestados con diseño sostenible y reparar en vez de tirar); riesgos sociales (brecha digital).</li>
+                    <li><strong>Nuevos mercados con Big Data e IA (3 pasos):</strong> (1) Recolección y análisis masivo (ej. <em>Netflix</em>); (2) Algoritmos IA/ML para insights (ej. <em>Spotify</em>); (3) Productos/servicios personalizados (ej. <em>Amazon</em>).</li>
+                    <li><strong>Preparación estratégica (4 ejes):</strong> Fortalecimiento cibernético (<span class="recall">Zero Trust</span>; casos <em>E-Shop Global</em> y <em>HealthTech Innovations</em>), desarrollo de talento, prácticas sostenibles/éticas y planificación estratégica holística.</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 3. ECO
+      // =======================================================================
+      eco: {
+        code: 'ECO',
+        name: 'Expresión y Comunicación',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-eco/',
+        topics: [
+          {
+            id: 'eco-t1',
+            number: 'TEMA 1',
+            title: 'Expresión y comunicación',
+            visualSvg: `
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">ESQUEMA CIRCULAR DE COMUNICACIÓN (N. WIENER)</div>
+                  <svg viewBox="0 0 460 155" class="w-full h-auto">
+                    <rect x="15" y="45" width="90" height="45" rx="6" fill="#1e3a8a"/><text x="60" y="71" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10" font-weight="bold">EMISOR</text>
+                    <rect x="165" y="15" width="130" height="40" rx="5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/><text x="230" y="33" text-anchor="middle" fill="#0f172a" font-family="Inter" font-size="9.5" font-weight="bold">MENSAJE + CÓDIGO</text><text x="230" y="46" text-anchor="middle" fill="#475569" font-family="Inter" font-size="8.5">Canal · Ruido / Contexto</text>
+                    <rect x="355" y="45" width="90" height="45" rx="6" fill="#0f766e"/><text x="400" y="71" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="10" font-weight="bold">RECEPTOR</text>
+                    <path d="M 105 55 Q 135 35 162 35" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+                    <path d="M 298 35 Q 325 35 352 55" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+                    <rect x="155" y="102" width="150" height="36" rx="5" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/><text x="230" y="124" text-anchor="middle" fill="#065f46" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">RETROALIMENTACIÓN</text>
+                    <path d="M 355 82 Q 325 120 308 120" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+                    <path d="M 152 120 Q 130 120 105 82" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+                  </svg>
+                </div>
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">FUNCIONES DEL LENGUAJE DE HALLIDAY (FASES I, II Y III)</div>
+                  <div class="space-y-1.5 text-xs text-slate-800">
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong class="font-mono text-navy-700">Fase I (10–18 m):</strong> Instrumental, reguladora, interactiva, personal, heurística ("¿Por qué?"), imaginativa y ritual ("hola", "gracias").</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong class="font-mono text-navy-700">Fase II (18–24 m):</strong> Transición (gramática y diálogo): <em>Pragmática</em>, <em>Matética</em> e <em>Informativa</em> (~22 m).</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong class="font-mono text-navy-700">Fase III (&gt;24 m):</strong> Inicio sistema adulto: <em>Ideacional/ideativo</em> (de matética) e <em>Interpersonal</em> (de pragmática).</div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'eco-t1-s1',
+                title: '1. Marco normativo (LOE/LOMLOE, RD 95/2022, Decreto 36/2022) y 2–3. Comunicación, expresión, lenguaje y proceso',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>LOE (LO 2/2006) mod. por LOMLOE (LO 3/2020), art. 12:</strong> Etapa educativa 0–6 años voluntaria con identidad propia; cooperación estrecha con familias; compensación de desigualdades; detección precoz y atención temprana; respeto a la cultura de la infancia (Convención Derechos del Niño).</li>
+                    <li><strong><span class="recall">RD 95/2022</span> y <span class="recall">Decreto 36/2022</span> (Comunidad de Madrid):</strong> 3 áreas curriculares: Área I (<em>Crecimiento en armonía</em>), Área II (<em>Descubrimiento y exploración del entorno</em>) y Área III (<em>Comunicación y representación de la realidad</em>; en Madrid incorpora Lengua extranjera en todo el 2.º ciclo).</li>
+                    <li><strong>Comunicación vs. Expresión vs. Lenguaje:</strong> <em>Comunicación</em> (bilateralidad e intencionalidad de respuesta); <em>Expresión</em> (exteriorización de base afectiva sin exigir intencionalidad inmediata; formas: oral, corporal/gestual, lógico-matemática, plástica y rítmico-musical); <em>Lenguaje</em> (sistema de signos y reglas formalmente definidos con carácter intencional).</li>
+                    <li><strong>Proceso (N. Wiener):</strong> Emisor, receptor, mensaje, código, canal, contexto + retroalimentación. <strong>Ruido:</strong> interferencia opuesta a "incertidumbre"; <em>ruido semántico</em> cuando los significados no coinciden.</li>
+                  </ul>
+                `
+              },
+              {
+                id: 'eco-t1-s2',
+                title: '4. Niveles de estudio (Saussure), 6. Adquisición neuropsicológica y teorías, y 7. Etapas 0–6 años',
+                html: `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 space-y-1">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400">Niveles y características (Saussure)</h4>
+                      <p><strong>4 Niveles:</strong> <em>Fonética/Fonología</em> (fonemas sin significado; vocales/consonantes por modo, punto y sonoridad: sonoros b, r, l vs. sordos p, t, f; se completa ~6 años); <em>Semántica</em> (significado/léxico); <em>Morfosintaxis</em> (monemas = lexema + morfema; sintaxis); <em>Pragmática</em> (intención, ironía, contexto).</p>
+                      <p><strong>Saussure:</strong> Arbitrario, convencional, estable, tradición auditivo-vocal y <span class="recall">doble articulación</span> (fonemas → monemas).</p>
+                      <p><strong>Neuropsicología y Teorías:</strong> Hemisferio izquierdo dominante: polo receptivo/posterior (<span class="recall">Área de Wernicke</span>, lóbulo temporal izq.) y polo expresivo/anterior (<span class="recall">Área de Broca</span>, 3.ª circunvolución frontal izq.). Período crítico hasta adolescencia (máximo en primeros 5 años, "niños salvajes"). Teorías: <em>Skinner (1957)</em> conductista; <em>Chomsky</em> innatista (<span class="recall">LAD</span>, estructura profunda/superficial, competencia/actuación); <em>Vygotsky</em> social/cultural; <em>Bruner (1977)</em> <span class="recall">LASS</span> y andamiaje.</p>
+                    </div>
+                    <div class="border border-slate-200 dark:border-slate-700 rounded p-3 space-y-1">
+                      <h4 class="font-bold text-navy-700 dark:text-blue-400">Etapas evolutivas del lenguaje (0–6 años)</h4>
+                      <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Prelingüística (0–12 m):</strong> Distingue voz materna al 1.er mes; extraña visualmente a 6 m; llanto, balbuceo/lalación (~1 m) y ecolalia (~6 m).</li>
+                        <li><strong>Lenguaje no combinatorio (13–26 m):</strong> Primeras palabras intencionadas, desfase comprensión-producción y <span class="recall">holofrases (Laguna)</span>.</li>
+                        <li><strong>Lenguaje combinatorio (27–72 m):</strong>
+                          <br/>• <em>2–3 años:</em> Primeras frases (20–30 m), preguntas (~32 m), <span class="recall">lenguaje telegráfico (Pardal, 1993)</span> sin artículos/preposiciones/conjunciones, dificultad sílabas CCV (pl, pr, cr).
+                          <br/>• <em>3–4 años:</em> Frases simples y compuestas, conjugación verbal, juego simbólico planificado.
+                          <br/>• <em>4–5 años:</em> Enunciados largos/complejos, adverbios temporales, aún no comprende oraciones pasivas.
+                          <br/>• <em>5–6 años:</em> Domina casi todos los fonemas (posible dificultad residual con /r/), conceptos abstractos.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'eco-t2',
+            number: 'TEMA 2',
+            title: 'El lenguaje oral, bilingüismo, alteraciones y SAC',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">CLASIFICACIÓN DE SISTEMAS ALTERNATIVOS Y AUMENTATIVOS DE COMUNICACIÓN (SAC)</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white border border-slate-300 rounded p-2.5">
+                    <div class="font-mono font-bold text-navy-700 mb-1">SAC SIN AYUDA (No asistida · Sin soporte externo)</div>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-700">
+                      <li><strong>Lengua de signos</strong> (110 lenguas registradas; no universal)</li>
+                      <li><strong>Palabra complementada</strong> (lectura labial + <span class="recall">8 formas mano en 3 posiciones</span>: mejilla, mentón, garganta)</li>
+                      <li><strong>Comunicación bimodal</strong> (Schlesinger, 1978: lengua oral marca sintaxis)</li>
+                      <li><strong>Dactilología</strong> (deletreo manual)</li>
+                      <li><strong>Sordociegos:</strong> dactilológico en palma, LS campo visual, LS apoyada</li>
+                      <li><strong>Programa Comunicación Total (Benson Schaeffer):</strong> Habla Signada + Comunicación Simultánea</li>
+                    </ul>
+                  </div>
+                  <div class="bg-white border border-slate-300 rounded p-2.5">
+                    <div class="font-mono font-bold text-teal-800 mb-1">SAC CON AYUDA (Asistida · Soporte material/externo)</div>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-700">
+                      <li><strong>SPC (Sistemas Pictográficos de Comunicación):</strong> dibujos esquemáticos + palabra escrita + código de colores</li>
+                      <li><strong>Sistema Bliss:</strong> dibujos SIN palabras + colores semánticos + formas básicas (círculo, cuadrado, triángulo, líneas); mayor abstracción (parálisis cerebral)</li>
+                      <li><strong>Braille</strong> (ceguera)</li>
+                      <li><strong>Ayudas técnicas (CEAPAT · IMSERSO, OM 7 abril 1989):</strong> tableros plastificados, licornio, dispositivos electrónicos, Tiflotecnología</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'eco-t2-s1',
+                title: '1. Criterios metodológicos, 2. Actividades por nivel y 3. Segundo idioma, bilingüismo y diglosia',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>3 características básicas de enseñanza-aprendizaje en EI:</strong> <span class="recall">Regularidad, Estabilidad y Previsibilidad</span>. Habla maternal (<em>baby talk</em>): cercanía, ritmo lento, tono agudo, vocalización exagerada, frases cortas, preguntas retóricas y diminutivos.</li>
+                    <li><strong>Actividades por niveles:</strong> <em>Fonológico</em> (discriminación silencio/sonido, segmentación silábica, canción "Mi barba tiene tres pelos", respiración/praxias); <em>Semántico</em> (Veo-veo, verdadero/falso justificado, adivinanzas); <em>Sintáctico</em> (mandatos progresivos, secuencias temporales TEACCH / ARASAAC); <em>Pragmático</em> (<span class="recall">cesto de los tesoros de Elinor Goldschmied</span> en bebés, emparejar desde ~3 años); <em>Diálogos</em> (Asamblea en círculo).</li>
+                    <li><strong>Segundo idioma, Bilingüismo y Diglosia:</strong> De 0–6 años dos lenguas se recogen en la misma área cerebral (Chang, 1993: lengua + cultura). <em>Haugen</em> (flexibilidad) vs. <em>Ambilingüismo</em> (Halliday, McIntosh y Strevens). Bilingüismo colectivo (<strong>Baetens</strong>): <em>Horizontal</em> (catalán/español, francés/inglés Quebec), <em>Vertical</em> (Suiza germánica: schwyzertütsch/alemán) y <em>Diagonal</em> (Luisiana). Enfoque <strong>CLIL / AICLE</strong>. <strong>Diglosia:</strong> convivencia jerarquizada entre lengua de prestigio y lengua dominada (no confundir con disglosia).</li>
+                  </ul>
+                `
+              },
+              {
+                id: 'eco-t2-s2',
+                title: '4. Alteraciones de la comunicación y el lenguaje (Cuadro diagnóstico completo)',
+                html: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Alteración</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Definición, causas, tipos y datos clave</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Mutismo selectivo</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Inhibición del habla iniciada en EI ante ciertas situaciones/personas sin causa orgánica/neurológica (conserva habla y comprensión). Distinguir del mutismo transitorio inicial escolar.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Dislalia</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Alteración funcional articulatoria en <span class="recall">mayores de 4 años</span> sin daño SNC/SNP ni malformación. <em>Fonéticas</em> (ceceo, seseo, rotacismo, sigmatismo, sustituciones) y <em>fonológicas</em> (si persisten tras <span class="recall">5 años</span>: anticipación, duplicación, asimilación). Corrección logopédica en <strong>7 fases</strong>.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Disartria</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Alteración del habla de base neurológica (tractos cerebro-músculo), incoordinación fono-respiratoria y tono. Grados: leve, moderado, severo y <span class="recall">anartria</span> (extremo).</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Disfasia / TEL</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Trastorno específico del lenguaje en contexto de normalidad evolutiva; afectación comprensión y expresión. Tipos: expresiva, de recepción y combinada (sordera verbal). Caso más extendido: <em>afasia congénita</em>.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Disfemia (Tartamudez)</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Alteración fluidez/ritmo (CIE-10). Genética (<span class="recall">77%</span> monocigóticos, <span class="recall">32%</span> dicigóticos, 30–40% padres-hijos), sexo (<span class="recall">75% hombres</span> vs. 25% mujeres). Tipos: clónica, tónica y tonoclónica/mixta. Evolución (<strong>J. Sangorrín-García</strong>): inicio 2–4 a, inicial ~3 a, episódica >5 a, establecida tras 10 años. No suele darse al cantar o en lectura coral.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Hipoacusia</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Hasta 4 meses sin diferencias evidentes. <em>Fernández-Viader (1993)</em>: alternancia visual y referencia conjunta. <em>Marschark (2009)</em>: vocalizaciones simbólicas. <em>Gregory y Mogford (1981)</em>: hitos edad auditiva ~10, ~50 y ~100 palabras. <em>Grice (1989)</em>: incumple máxima de cantidad por repetición.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">TEA</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Alteraciones sociales, comunicacionales y conductuales. ~<span class="recall">30% regresión</span> (1.er–2.º año o adolescencia). Síndrome de Rett (pérdida lenguaje + praxias manuales); TDI (desarrollo normal hasta al menos 2 años).</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Discapacidad intelectual</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">OMS (CIE-10) y AAMR (funcionamiento intelectual inferior + limitaciones en ≥2 áreas adaptativas antes de 18 años). Lenguaje siempre deficitario en algún grado (Del Río et al., 1997; Verdugo et al., 2015; Fayasse et al., 1995; Puyuelo, 2007; Juárez y Monfort, 2001).</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              }
+            ]
+          },
+          {
+            id: 'eco-t3',
+            number: 'TEMA 3',
+            title: 'Literatura infantil y lenguaje gestual y corporal',
+            sections: [
+              {
+                id: 'eco-t3-s1',
+                title: '1. Lectoescritura, 2. Literatura infantil y cuento, 3. Expresión corporal y 4. Juego dramático',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Lectoescritura (RD 95/2022 art. 8; LOE arts. 13 y 14):</strong> Iniciación en EI (2.º ciclo propiedades convencionales; adquisición completa 1.er ciclo Primaria). Métodos: <em>analíticos/globales</em> (top-down), <em>sintéticos/tradicionales</em> (bottom-up) y <em>eclécticos/mixtos</em>. Grafomotricidad desde los 4 años.</li>
+                    <li><strong>Literatura infantil:</strong> Géneros: poesía (Gloria Fuertes, Rafael Alberti: retahílas, pareados, adivinanzas, nanas, pre-cuentos), cuento y teatro (cómic = género menor). Cuento popular (hadas, fábulas, mitos/leyendas) vs. literario. Pautas por edad: <strong>0–3 a</strong> (palabra y movimiento, final feliz/reparador), <strong>3–5 a</strong> (animismo, animales), <strong>+5 a</strong> (fantástico complejo). <strong>Bebetecas</strong> (0–6 a con adultos). <span class="recall">2 de abril: Día del Libro Infantil y Juvenil</span> (nacimiento H. C. Andersen en 1805).</li>
+                    <li><strong>Expresión corporal vs. Psicomotricidad:</strong> Expresión corporal prima el proceso comunicativo/emocional; psicomotricidad integra funciones motrices y psíquicas. <strong>Sincinesias:</strong> movimientos involuntarios simétricos y contralaterales que acompañan a movimientos voluntarios. Descalzarse voluntariamente sin obligar.</li>
+                    <li><strong>Juego dramático vs. Teatro infantil vs. Mimo/Pantomima:</strong> <em>Juego dramático</em> (improvisación, sin escenario fijo ni público; componentes: personajes, argumento, espacio y tiempo; complementos poco estructurados); <em>Teatro infantil</em> (preparación previa, escenario y público); <em>Mimo</em> (intérprete) y <em>Pantomima</em> (representación gestual).</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 4. HHSS
+      // =======================================================================
+      hhss: {
+        code: 'HHSS',
+        name: 'Habilidades Sociales',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-hs/',
+        topics: [
+          {
+            id: 'hhss-t1',
+            number: 'TEMA 1',
+            title: 'Habilidades sociales, comunicación no verbal/verbal y entrenamiento',
+            visualSvg: `
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">ZONAS DE DISTANCIA / ESPACIO PERSONAL (E. T. HALL, 1976)</div>
+                  <svg viewBox="0 0 520 140" class="w-full h-auto">
+                    <rect x="10" y="20" width="115" height="95" rx="5" fill="#1e3a8a"/><text x="67" y="45" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">ZONA ÍNTIMA</text><text x="67" y="65" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" font-weight="bold">0 – 45 cm</text><text x="67" y="88" text-anchor="middle" fill="#eff6ff" font-family="Inter" font-size="8">Afecto / máxima</text><text x="67" y="99" text-anchor="middle" fill="#eff6ff" font-family="Inter" font-size="8">proximidad</text>
+                    <rect x="135" y="20" width="120" height="95" rx="5" fill="#1d4ed8"/><text x="195" y="45" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">Z. PERSONAL</text><text x="195" y="65" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono" font-size="10" font-weight="bold">45 cm – 1,20 m</text><text x="195" y="88" text-anchor="middle" fill="#eff6ff" font-family="Inter" font-size="8">Equipo trabajo,</text><text x="195" y="99" text-anchor="middle" fill="#eff6ff" font-family="Inter" font-size="8">amigos cercanos</text>
+                    <rect x="265" y="20" width="120" height="95" rx="5" fill="#3b82f6"/><text x="325" y="45" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">ZONA SOCIAL</text><text x="325" y="65" text-anchor="middle" fill="#eff6ff" font-family="JetBrains Mono" font-size="10" font-weight="bold">1,20 – 3,65 m</text><text x="325" y="88" text-anchor="middle" fill="#fff" font-family="Inter" font-size="8">Impersonal,</text><text x="325" y="99" text-anchor="middle" fill="#fff" font-family="Inter" font-size="8">mayor volumen</text>
+                    <rect x="395" y="20" width="115" height="95" rx="5" fill="#64748b"/><text x="452" y="45" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9.5" font-weight="bold">Z. PÚBLICA</text><text x="452" y="65" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono" font-size="10" font-weight="bold">&gt; 3,65 m</text><text x="452" y="88" text-anchor="middle" fill="#f8fafc" font-family="Inter" font-size="8">Actos formales</text><text x="452" y="99" text-anchor="middle" fill="#f8fafc" font-family="Inter" font-size="8">y público</text>
+                  </svg>
+                </div>
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">ENTRENAMIENTO EN HABILIDADES SOCIALES (CURRAN, 1985; GIL Y LEÓN, 1998)</div>
+                  <div class="grid grid-cols-3 gap-2 text-xs text-slate-800">
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>1. Instrucciones:</strong> Explicaciones breves y claras.</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>2. Modelado:</strong> Aprendizaje observacional cercano.</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>3. Ensayo conductual:</strong> Role-playing progresivo.</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>4. Retroalimentación:</strong> Inmediata; primero positivo.</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>5. Moldeado:</strong> Refuerzo de aproximaciones sucesivas.</div>
+                    <div class="bg-white p-2 rounded border border-slate-200"><strong>6. Reforzamiento:</strong> Social (alabanza/aprobación) o material.</div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'hhss-t1-s1',
+                title: '1. Habilidades sociales, autores clave y estilos conductuales (Asertivo, Pasivo, Agresivo)',
+                html: `
+                  <p class="mb-2"><strong>Definición:</strong> Conjunto de conductas aprendidas e interiorizadas a lo largo de la vida, no innatas ni universales, adaptadas al entorno, situación y cultura. Autores: <strong>A. Furnham</strong> (carácter aprendido, complementariedad, especificidad situacional y eficiencia), <strong>F. Gil</strong>, <strong>Caballo</strong> ("esto es lo que yo pienso. Esto es lo que yo siento. Así es como veo la situación"), <strong>J. Kelly</strong> (reforzamiento ambiental), <strong>Gil y León (1998)</strong> (dimensiones conductual, situacional y personal).</p>
+                  <p class="mb-2"><strong>Competencia social:</strong> Categorías <em>socio-afectiva</em>, <em>socio-cognitiva</em> y <em>conducta social</em>. <strong>Estilos:</strong> <em>Conducta asertiva</em> (directa, honesta y respetuosa), <em>Conducta pasiva o inhibida</em> (vulnera derechos propios para evitar conflictos) y <em>Conducta agresiva</em> (verbal directa, verbal indirecta como ironías, o no verbal).</p>
+                `
+              },
+              {
+                id: 'hhss-t1-s2',
+                title: '2. Comunicación no verbal (Ekman, Argyle, Friesen, Hall, Henley) y 3. Verbal, paralingüística y entorno',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Peso no verbal:</strong> En torno al <span class="recall">90%</span>; si contradice al mensaje verbal, prevalece el no verbal. Funciones: reemplazar, repetir, enfatizar, regular y contradecir.</li>
+                    <li><strong>10 Sonrisas (Ekman, 1991):</strong> Auténtica, amortiguada, triste, conquistadora, de turbación, mitigadora, de acatamiento, de coordinación, de interlocutor y falsa.</li>
+                    <li><strong>Manos y cuerpo:</strong> <em>Argyle (1969)</em>: ilustrar/enfatizar, reemplazar habla, estados involuntarios, auto-acicalamiento. <em>Ekman y Friesen (1974)</em>: <span class="recall">emblemas, adaptadores e ilustradores</span>. Posturas: acercamiento, retirada, expansión y contradicción. <em>Henley (1977)</em>: contacto físico recíproco (solidaridad) vs. unidireccional (poder/estatus).</li>
+                    <li><strong>Estrategia de componentes (Cooley y Hollandsworth, 1977):</strong> 7 componentes en 3 grupos: decir NO/tomar posición (posición, razón, comprensión), pedir favores/defender derechos (problema, petición, clarificación) y expresión de sentimientos (expresión personal).</li>
+                    <li><strong>Preguntas (Tower, Bryant y Argyle, 1978):</strong> Generales, específicas, sobre hechos, sobre sentimientos, final abierto y final cerrado.</li>
+                    <li><strong>Paralingüística:</strong> Latencia (larga=pasiva, corta=agresiva), volumen, timbre (<strong>Ostwald, 1963</strong>: voz <span class="recall">aguda, plana, hueca y robusta</span>), tono/inflexión, fluidez, tiempo, claridad y velocidad.</li>
+                    <li><strong>Variables ambientales (Mehrabian y Russell, 1974):</strong> Color, temperatura/humedad, luz, ruido, música, gusto/olor y personas. <strong>Inteligencia emocional (Goleman, 1995):</strong> aptitud personal (autoconocimiento, autorregulación, motivación) y social (empatía, HHSS). <strong>Mecanismos de defensa:</strong> adaptación (afiliación, altruismo, supresión, humor, anticipación) vs. evitación/negación (negación, regresión, racionalización, proyección).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: 'hhss-t2',
+            number: 'TEMA 2',
+            title: 'Animación y dinámica de grupo, sociograma y equipos',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">ESTILOS DE LIDERAZGO Y POSICIONES DEL SOCIOGRAMA</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800">
+                  <div class="bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                    <div class="font-mono font-bold text-navy-700">3 Estilos de Liderazgo</div>
+                    <p><strong>Autoritario:</strong> Decide sin consultar; rinde con líder presente, apatía en ausencia.</p>
+                    <p><strong>Permisivo (laissez faire):</strong> Intervención mínima; confusión, individualismo y disgregación.</p>
+                    <p><strong>Democrático:</strong> Orienta y acuerda; autonomía y rendimiento incluso sin presencia constante.</p>
+                  </div>
+                  <div class="bg-white p-2.5 rounded border border-slate-200 space-y-1">
+                    <div class="font-mono font-bold text-purple-800">Sociograma (○ Hombres · △ Mujeres)</div>
+                    <p><strong>Líder:</strong> Muchas elecciones recibidas.</p>
+                    <p><strong>Integrado:</strong> Varias elecciones recibidas.</p>
+                    <p><strong>Marginado:</strong> Sin elecciones recibidas pero sí emitidas.</p>
+                    <p><strong>Aislado:</strong> Ni recibe ni emite elecciones.</p>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'hhss-t2-s1',
+                title: '1. Concepto y etapas del grupo (Froufe, Cembranos y Medina), 2. Clasificación (Cooley) y roles',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Grupo vs. Agrupación (S. Froufe, 1998):</strong> Estructura vivencial colectiva, comunicación, objetivo común y <span class="recall">conciencia de grupo</span>. Potencialidades (<strong>Cembranos y Medina</strong>): pensamiento en grupo, multiplicación cooperativa. Etapas: nacimiento, crecimiento, maduración y final.</li>
+                    <li><strong>Clasificación (Cooley y otros):</strong> Afecto (<em>primarios</em> vs. <em>secundarios</em>); Estructura (<em>formales</em> vs. <em>informales</em>); Número (<em>pequeños &lt;12–15</em> vs. <em>grandes &gt;12–15</em>); Objetivos (<em>trabajo, formación, sensibilización</em>); Relación (<em>muchedumbre &gt;50</em>, <em>banda</em>, <em>agrupamiento</em>); Pertenencia (involuntario) vs. Referencia (normativa y comparativa).</li>
+                    <li><strong>Roles grupales:</strong> Centrados en la tarea, centrados en conservar la cohesión y obstaculizadores. En equipos según tarea: coordinador-moderador, secretario y observador.</li>
+                    <li><strong>Motivación y pertenencia:</strong> <strong>Maslow</strong> (pirámide: fisiología, seguridad, afiliación, reconocimiento, autorrealización); <strong>Myers</strong>; teorías cognitivistas (nivel de aspiración, motivación de logro).</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 5. IFAM
+      // =======================================================================
+      ifam: {
+        code: 'IFAM',
+        name: 'Intervención con Familias y Menores en Riesgo',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-ifam/',
+        topics: [
+          {
+            id: 'ifam-t1',
+            number: 'TEMA 1',
+            title: 'Marco general de intervención con menores',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">CRONOLOGÍA DE DERECHOS DE LA INFANCIA Y NORMATIVA CLAVE (1924 – 2026)</div>
+                <svg viewBox="0 0 880 120" class="w-full h-auto">
+                  <line x1="20" y1="45" x2="860" y2="45" stroke="#9f1239" stroke-width="2.5"/>
+                  <g font-family="JetBrains Mono" font-size="8.5" text-anchor="middle">
+                    <circle cx="50" cy="45" r="5" fill="#be123c"/><text x="50" y="28" font-weight="bold" fill="#881337">1924</text><text x="50" y="65" fill="#334155">Decl. Ginebra</text><text x="50" y="76" fill="#64748b">(E. Jebb)</text>
+                    <circle cx="155" cy="45" r="5" fill="#be123c"/><text x="155" y="28" font-weight="bold" fill="#881337">1959</text><text x="155" y="65" fill="#334155">Decl. ONU</text><text x="155" y="76" fill="#64748b">(No vinculante)</text>
+                    <circle cx="265" cy="45" r="5" fill="#be123c"/><text x="265" y="28" font-weight="bold" fill="#881337">1989/90</text><text x="265" y="65" fill="#334155">Convención ONU</text><text x="265" y="76" fill="#64748b">Ratif. 30/11/90</text>
+                    <circle cx="380" cy="45" r="5" fill="#be123c"/><text x="380" y="28" font-weight="bold" fill="#881337">1996/2015</text><text x="380" y="65" fill="#334155">LOPJM</text><text x="380" y="76" fill="#64748b">Obs. Inf. 1999</text>
+                    <circle cx="495" cy="45" r="5" fill="#be123c"/><text x="495" y="28" font-weight="bold" fill="#881337">2000</text><text x="495" y="65" fill="#334155">LORPM (&gt;14a)</text><text x="495" y="76" fill="#64748b">+ Carta UE a.24</text>
+                    <circle cx="615" cy="45" r="5" fill="#be123c"/><text x="615" y="28" font-weight="bold" fill="#881337">2021</text><text x="615" y="65" fill="#334155">LOPIVI +</text><text x="615" y="76" fill="#64748b">Garantía Inf. UE</text>
+                    <circle cx="775" cy="45" r="5" fill="#1e3a8a"/><text x="775" y="28" font-weight="bold" fill="#1e3a8a">2026</text><text x="775" y="65" fill="#1e3a8a">EU KIDS ACT</text><text x="775" y="76" fill="#334155">(&lt;13 prohib / 15 cuenta)</text>
+                  </g>
+                </svg>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ifam-t1-s1',
+                title: '1. Concepto, 2. Evolución histórica (1924, 1959, 1989) y 3–4. Organismos y Normativa UE y España',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Menor de edad:</strong> Todo ser humano menor de 18 años (infancia hasta 12 años; adolescencia 12–18 años).</li>
+                    <li><strong>Hitos internacionales:</strong> <em>Declaración de Ginebra (1924)</em> por Eglantyne Jebb (Save the Children); <em>Declaración de los Derechos del Niño (1959)</em> ONU (moral/política, no vinculante); <em>Convención Universal sobre los Derechos del Niño (1989)</em> (tratado vinculante; 4 principios: <span class="recall">no discriminación, interés superior del niño, derecho a la vida/supervivencia/desarrollo y participación</span>). Ratificada por España el <span class="recall">30 de noviembre de 1990</span> (191 Estados). <strong>Observatorio de la Infancia (1999)</strong>.</li>
+                    <li><strong>Normativa UE:</strong> <em>EU KIDS ACT (2026)</em> (prohíbe acceso digital a &lt;13 años y fija 15 años para cuenta propia); <em>Estrategia UE Derechos del Niño y Garantía Infantil Europea (2021)</em>; <em>Carta de los Derechos Fundamentales de la UE (2000), art. 24</em>.</li>
+                    <li><strong>Normativa España:</strong> <em>Constitución Española (1978)</em> art. 27 (educación) y art. 39 (protección familia/infancia); <em>LOPJM (1996, mod. 2015)</em> (distingue <strong>situación de riesgo</strong> —sin separar de familia— vs. <strong>situación de desamparo</strong> —abandono, maltrato continuado, inducción a mendicidad/delincuencia/prostitución—); <em>LOPIVI (2021)</em> (deber inmediato de comunicar indicios de violencia); <em>LORPM (2000)</em> (&lt;14 años inimputables penalmente; tramos 14–16 y 16–18 años; justicia restaurativa).</li>
+                  </ul>
+                `
+              },
+              {
+                id: 'ifam-t1-s2',
+                title: '5. Figuras jurídicas, 6. Pilares del Estado de bienestar y 7. Tipos de centros de menores y programas',
+                html: `
+                  <p class="mb-2"><strong>Figuras jurídicas:</strong> <em>Patria potestad</em>, <em>Guarda</em>, <em>Tutela</em> (en desamparo), <em>Acogimiento</em> (familiar extenso/ajeno o residencial) y <em>Adopción</em> (extingue vínculos jurídicos previos). <strong>Pilares Estado bienestar:</strong> Educación, Sanidad, Seguridad Social (baja nacimiento/cuidado <span class="recall">19 semanas</span>, IMV, orfandad) y Servicios Sociales.</p>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Tipo de centro</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-2.5 py-2">Características, ratios y funciones clave</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Centros de día</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Apoyo socioeducativo y familiar diurno; comida/merienda, apoyo escolar, higiene 0–3 a. Ratio educadores: <span class="recall">1 por cada 8–10 menores</span>.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Residencias de menores</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Asistenciales y educativos (pueden superar 20 menores); escolarizados en centros de la zona. Ratio: <span class="recall">1 por cada 8–10 menores</span>; en <span class="recall">&lt;3 años: 1 trabajador/a por cada 4 menores</span> de día y 1 en turno de noche.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Centros con hogares</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Unidades de convivencia (máximo <span class="recall">10 menores</span> por unidad) o viviendas normalizadas; 1 educador/a por unidad de día.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">Casas de primera acogida</td><td class="border border-slate-300 dark:border-slate-700 px-2.5 py-1.5">Acogida temporal urgente ante crisis; función nuclear: <strong>estudio multidisciplinar</strong> (observación, diagnóstico, orientación y derivación) con psicología y trabajo social.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="mt-2"><strong>6 Programas en centros residenciales:</strong> Básicos, primera acogida, atención a primera infancia (0–3 a), graves problemas de comportamiento, menores extranjeros no acompañados (MENA) y preparación para la emancipación (&gt;14 años).</p>
+                `
+              }
+            ]
+          },
+          {
+            id: 'ifam-t2',
+            number: 'TEMA 2',
+            title: 'Planificación de programas y actividades de intervención con familias',
+            visualSvg: `
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">MATRIZ DE ESTILOS EDUCATIVOS PARENTALES Y DISCIPLINA INDUCTIVA</div>
+                  <div class="grid grid-cols-2 gap-2 text-xs text-slate-800">
+                    <div class="bg-emerald-50 border border-emerald-300 p-2 rounded"><strong class="text-emerald-900">Democrático / Asertivo</strong><div class="font-mono text-[10px]">Alta exigencia + Alta afectividad</div></div>
+                    <div class="bg-amber-50 border border-amber-300 p-2 rounded"><strong class="text-amber-900">Autoritario</strong><div class="font-mono text-[10px]">Alta exigencia + Baja afectividad</div></div>
+                    <div class="bg-blue-50 border border-blue-300 p-2 rounded"><strong class="text-blue-900">Indulgente / Permisivo</strong><div class="font-mono text-[10px]">Baja exigencia + Alta afectividad</div></div>
+                    <div class="bg-rose-50 border border-rose-300 p-2 rounded"><strong class="text-rose-900">Negligente</strong><div class="font-mono text-[10px]">Baja exigencia + Baja afectividad</div></div>
+                  </div>
+                </div>
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">PROTOCOLO DE ACTUACIÓN DEL TSEI ANTE SOSPECHA DE MALTRATO</div>
+                  <div class="flex items-center justify-between gap-2 text-xs pt-2 text-slate-800">
+                    <div class="bg-white border border-slate-300 p-2.5 rounded flex-1 text-center"><strong>1. Detección</strong><div class="text-[11px] text-slate-600">Observación TSEI (acumulación señales)</div></div>
+                    <span class="font-mono font-bold text-rose-700">→</span>
+                    <div class="bg-white border border-slate-300 p-2.5 rounded flex-1 text-center"><strong>2. Comunicación</strong><div class="text-[11px] text-slate-600">Al Director/a del centro</div></div>
+                    <span class="font-mono font-bold text-rose-700">→</span>
+                    <div class="bg-rose-700 text-white p-2.5 rounded flex-1 text-center"><strong>3. Notificación</strong><div class="text-[11px] text-rose-100">Hoja a Servicios Sociales / ETAIF</div></div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ifam-t2-s1',
+                title: '1–9. Tipos de familia, necesidades infantiles, funciones, estilos de crianza y disciplina inductiva',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Familias:</strong> <em>Convencional</em> (nuclear vs. extensa); <em>No convencionales</em> (matrimonio homosexual, parejas de hecho, monoparentales, reconstruidas, adoptivas, de acogida).</li>
+                    <li><strong>Necesidades infantiles y satisfactores:</strong> Seguridad, biológicas/biofisiológicas, cognitivas, emocionales y sociales (todas de primer orden e interrelacionadas). <strong>6 Funciones básicas de la familia:</strong> satisfacer necesidades básicas, transmitir información/valores positivos, grupo de control, modelo de imitación/identificación, refugio/consuelo y espacio de participación activa.</li>
+                    <li><strong>Estilo inductivo de disciplina:</strong> Conjuga afectividad y límites subrayando la <strong>asimetría</strong> entre progenitores e hijos (no son iguales ni amigos): autoridad razonable con diálogo, obediencia participativa y exigencia justa si no hay consenso. Programas: preventivos, educativos/asistenciales y servicios alternativos.</li>
+                  </ul>
+                `
+              },
+              {
+                id: 'ifam-t2-noentra',
+                title: 'Epígrafes excluidos expresamente en el temario oficial (NO ENTRA EN EXAMEN)',
+                html: `
+                  <div class="bg-amber-50 border border-amber-300 rounded p-3 text-xs text-amber-950">
+                    <div class="font-mono font-bold uppercase mb-1">⚠️ AVISO DE AUDITORÍA · EPÍGRAFES MARCADOS COMO "(NO ENTRA)" EN EL DOCUMENTO ORIGINAL:</div>
+                    <p class="leading-relaxed">10. ¿Qué ocurre cuando las familias no satisfacen las necesidades básicas de sus hijos? Recursos específicos <strong>(NO ENTRA)</strong> · 11. Acogimiento familiar <strong>(NO ENTRA)</strong> · 12. Adopción <strong>(NO ENTRA)</strong> · 13. Puntos de encuentro familiar <strong>(NO ENTRA)</strong> · 14. ¿Qué es el maltrato infantil? <strong>(NO ENTRA)</strong> · 16. Satisfacción de necesidades, buen trato y maltrato <strong>(NO ENTRA)</strong> · 17. Tipos de maltrato <strong>(NO ENTRA)</strong> · 18. ¿Existen algunos factores de riesgo en el maltrato infantil? <strong>(NO ENTRA)</strong> · 20. ¿Qué significa detectar el maltrato? <strong>(NO ENTRA)</strong> · 21. ¿Qué indicadores existen para detectar el maltrato? <strong>(NO ENTRA)</strong>.</p>
+                  </div>
+                `
+              },
+              {
+                id: 'ifam-t2-s2',
+                title: '15, 19, 22, 23 y 24. Características del maltrato, detección precoz, riesgo social, actuación TSEI y urgencia',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>15. Características (Observatorio de la Infancia):</strong> Carácter no accidental, repercusiones emocionales, formas por acción (abuso) o por omisión (negligencia), ámbito familiar o extrafamiliar, y criterio del daño potencial según desarrollo.</li>
+                    <li><strong>19 y 22. Detección precoz y Riesgo social:</strong> La sospecha se basa en la coexistencia y acumulación de señales (no en un indicador aislado). Enfoque de apoyo a la vulnerabilidad familiar, no culpabilización. Factores de protección vs. riesgo (individual, familiar y social).</li>
+                    <li><strong>23 y 24. Actuación del TSEI y 7 criterios de situación urgente:</strong> Diferenciar <em>notificación</em> (a Servicios Sociales / Equipos Territoriales mediante Hoja de Notificación confidencial) de denuncia. <strong>7 criterios de urgencia:</strong> (1) negativa parental a atención médica/psiquiátrica inmediata; (2) daño físico/emocional grave; (3) edad/sexo/condición sin autoprotección intolerable para padres; (4) evidencia de tortura o fuerza física sistemática; (5) inducción a mendicidad, delincuencia o prostitución; (6) reconocimiento parental con probabilidad de continuidad; (7) abandono o manifestación de deseo de abandonarlo.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: 'ifam-t3',
+            number: 'TEMA 3',
+            title: 'Implementación de programas y actividades socioeducativas con menores',
+            sections: [
+              {
+                id: 'ifam-t3-s1',
+                title: '1. Órganos, 2. Trabajo grupal/tutoría, 3. Documentación del centro y 4. Proyecto Educativo Individualizado (PEI)',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5 mb-3">
+                    <li><strong>Órganos:</strong> <em>Dirección</em> (representa, gestiona y ejerce la guarda); <em>Consejo de Centro</em> (órgano colegiado; incluye representación de menores elegida entre <span class="recall">mayores de 12 años</span> en algunos casos; aprueba PE y Programación Anual); <em>Comisión Educativa</em> (órgano técnico: dirección + educadores/as; elabora PE y Programación Anual y supervisa PEI).</li>
+                    <li><strong>Documentación:</strong> <em>Reglamento de Régimen Interior</em> (revisión cada <span class="recall">4 o 5 años</span>, aprueba Administración); <em>Proyecto Educativo de Centro</em> (revisión 4–5 años, aprueba Administración); <em>Programación Anual</em> (anual, aprueba Consejo); <em>Memoria Anual</em> (anual); <em>PEI</em> (elaborado y aplicado por el educador/a tutor/a, dinámico).</li>
+                    <li><strong>Fases y 4 Áreas del PEI:</strong> Fases: (1) Evaluación inicial, (2) Propuesta de PEI, (3) Puesta en práctica y evaluación continua. Áreas: <strong>Personal</strong> (cognitivo-intelectual, afectivo-emocional, habilidades instrumentales, físico/salud, valores/actitudes), <strong>Familiar</strong> (vinculación del menor y cooperación familiar), <strong>Escolar</strong> (comportamiento, interés, disposición, autonomía) y <strong>Social</strong> (integración en centro, relaciones externas, ocio/tiempo libre).</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 6. IPE II
+      // =======================================================================
+      ipe2: {
+        code: 'IPE II',
+        name: 'Itinerario Personal para la Empleabilidad II',
+        quizUrl: 'https://devquiz-hub.github.io/ipe2/',
+        topics: [
+          {
+            id: 'ipe2-t1',
+            number: 'TEMA 1',
+            title: 'Los procesos selectivos de empleo: estrategias para la inserción laboral',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">FLUJO DE ANÁLISIS DE OFERTAS (4 FASES) Y TÉCNICA STAR EN ENTREVISTA</div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs text-slate-800">
+                  <div class="bg-white border border-slate-300 p-2.5 rounded"><span class="font-mono font-bold text-navy-700">1. Perfil:</span> Competencias, intereses y objetivos.</div>
+                  <div class="bg-white border border-slate-300 p-2.5 rounded"><span class="font-mono font-bold text-navy-700">2. Búsqueda:</span> Portales, bolsas FP, filtros.</div>
+                  <div class="bg-white border border-slate-300 p-2.5 rounded"><span class="font-mono font-bold text-navy-700">3. Selección:</span> Contrastar condiciones y adaptar CV.</div>
+                  <div class="bg-navy-700 text-white p-2.5 rounded"><span class="font-mono font-bold">4. Entrevista STAR:</span> Situación · Tarea · Acción · Resultado (+ correo 24 h).</div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ipe2-t1-s1',
+                title: '1. Recursos, Portales, RRSS, IA y 2–5. Marca personal, Entrevista, Europa y Europass',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Instituciones y Servicios Públicos:</strong> Oficinas de Orientación Laboral, Prácticas/Convenios, <span class="recall">SEPE</span>, <span class="recall">Empléate</span>, <span class="recall">Fundae</span> y Agencias de Colocación.</li>
+                    <li><strong>Portales y RRSS:</strong> InfoJobs, Indeed, LinkedIn (endosos y LinkedIn Learning), Portal SEPE, Jooble, Infoempleo, <span class="recall">FP Conecta</span>, Xing, X y Facebook.</li>
+                    <li><strong>IA en búsqueda y selección:</strong> Chatbots, análisis de CV, <span class="recall">sistemas ATS</span>, entrevistas de vídeo automatizadas, Big Data/análisis predictivo, <em>inbound recruiting</em>, <em>employer branding</em> y <em>assessment centers</em>. Riesgos éticos: <strong>privacidad de datos y transparencia algorítmica</strong>.</li>
+                    <li><strong>Marca personal y cultura:</strong> LinkedIn, portafolio, blog/web, 2FA, <span class="recall">RGPD y LOPDGDD</span>. Cultura empresarial: web, Glassdoor, Indeed, Comparably, premios.</li>
+                    <li><strong>Europa y Europass:</strong> Libre circulación UE; sectores: TIC (Berlín, Dublín, Ámsterdam), renovables (Alemania, Dinamarca), salud (Alemania, Reino Unido, Países Bajos), ingeniería (Alemania, Francia), finanzas (Londres, Frankfurt, Luxemburgo) y turismo (Francia, Italia). <strong>5 documentos Europass:</strong> CV Europass, Pasaporte de Lenguas (<span class="recall">MCER</span>), Movilidad Europass, Suplemento al Título/Diploma y Suplemento al Certificado (no universitarias).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: 'ipe2-t2',
+            number: 'TEMA 2',
+            title: 'Competencias personales, sociales y emocionales',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">MATRIZ DE EISENHOWER (4 CUADRANTES) Y ETAPAS DEL EQUIPO</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-800">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <div class="bg-rose-50 border border-rose-300 p-2 rounded"><strong>C1 · Urgente + Importante</strong><div>→ Hacer ahora</div></div>
+                    <div class="bg-emerald-50 border border-emerald-300 p-2 rounded"><strong>C2 · No urgente + Importante</strong><div>→ Planificar</div></div>
+                    <div class="bg-amber-50 border border-amber-300 p-2 rounded"><strong>C3 · Urgente + No importante</strong><div>→ Delegar</div></div>
+                    <div class="bg-slate-100 border border-slate-300 p-2 rounded"><strong>C4 · Ni urgente ni importante</strong><div>→ Eliminar</div></div>
+                  </div>
+                  <div class="bg-white border border-slate-200 p-2.5 rounded space-y-1">
+                    <div class="font-mono font-bold text-navy-700">5 Etapas del Equipo · Las 5C · Productividad</div>
+                    <p><strong>Etapas:</strong> Formación → Tormenta → Normalización → Desempeño → Disolución.</p>
+                    <p><strong>Las 5C:</strong> Comunicación, Coordinación, Confianza, Compromiso y Colaboración.</p>
+                    <p><strong>Técnicas tiempo:</strong> SMART, ABCDE, <span class="recall">Pomodoro (25+5 min; tras 4, 15–30 min)</span>, Batching, Regla 2 min, Gantt y Delphi.</p>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ipe2-t2-s1',
+                title: '1–5. Competencias, empatía/asertividad, comunicación, herramientas y gestión de conflictos',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Taxonomía:</strong> <em>Personales</em> (autoconfianza, adaptabilidad, responsabilidad, gestión tiempo); <em>Sociales</em> (equipo, comunicación efectiva, conflictos, liderazgo); <em>Emocionales</em> (inteligencia emocional, empatía, resiliencia, estrés); <em>Clave</em> (asertividad y toma de decisiones). 5 estrategias: formación continua, mentoría/coaching, experiencia práctica, autoevaluación/feedback y networking.</li>
+                    <li><strong>Asertividad y comunicación:</strong> Uso del «Yo», negativa asertiva, <span class="recall">disco rayado</span> y <span class="recall">aplazamiento</span>. Fases comunicación: Planificación → Diseño → Organización. Verbal vs. no verbal (proxémica).</li>
+                    <li><strong>Herramientas colaborativas y evaluación:</strong> Comunicación (Slack, Teams, Zoom), proyectos (Trello, Asana, Monday.com), documentos (Google Workspace, Microsoft 365, Dropbox Paper), archivos (Drive, Dropbox, OneDrive). Evaluación: autoevaluación, peer review, supervisor y objetivos (Google Forms, SurveyMonkey, 15Five, Lattice). Conflictos: estrategia ganar-ganar.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: 'ipe2-t3',
+            number: 'TEMA 3',
+            title: 'Las habilidades emprendedoras: modernización y sostenibilidad',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">METODOLOGÍAS DE INNOVACIÓN: DESIGN THINKING (5 ETAPAS) Y LEAN STARTUP (3 FASES)</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white border border-slate-200 p-2.5 rounded">
+                    <div class="font-mono font-bold text-navy-700 mb-1">Design Thinking (Centrado en el usuario)</div>
+                    <div class="font-mono text-[11px] text-slate-800">1. Empatizar → 2. Definir → 3. Idear → 4. Prototipar → 5. Testear</div>
+                  </div>
+                  <div class="bg-white border border-slate-200 p-2.5 rounded">
+                    <div class="font-mono font-bold text-emerald-800 mb-1">Lean Startup (Ciclos cortos de validación)</div>
+                    <div class="font-mono text-[11px] text-slate-800">Construir → Medir → Aprender</div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ipe2-t3-s1',
+                title: '1–4. Creatividad vs. Innovación, Metodologías ágiles, Competencias emprendedoras y Agenda 2030',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li><strong>Creatividad vs. Innovación:</strong> Creatividad genera ideas novedosas (originalidad, flexibilidad, fluidez, sensibilidad a problemas, pensamiento divergente; tipos: individual, grupal, artística, científica, aplicada). Innovación implementa valor real (aplicabilidad, valor agregado, viabilidad, disrupción, proceso continuo; tipos: incremental, disruptiva, de producto, de proceso, organizacional). <strong>Emprendimiento</strong> vs. <strong>Intraemprendimiento</strong> (dentro de organización existente).</li>
+                    <li><strong>Metodologías:</strong> Design Thinking, ABP (Aprendizaje Basado en Proyectos), Lean Startup, Scrum (sprints), Brainstorming y Business Model Canvas.</li>
+                    <li><strong>Competencias y Agenda 2030:</strong> Criterios <span class="recall">ESG</span> (ambientales, sociales y de gobernanza), metas SMART, competencia digital (IA, IoT, nube, plataformas) y <strong>Agenda 2030 / 17 ODS</strong> (adoptada por la ONU en septiembre de 2015).</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 7. SASP
+      // =======================================================================
+      sasp: {
+        code: 'SASP',
+        name: 'Sostenibilidad Aplicada al Sistema Productivo',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-sasp/',
+        topics: [
+          {
+            id: 'sasp-t1',
+            number: 'TEMA 1',
+            title: 'Un futuro sostenible',
+            visualSvg: `
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">HITOS HISTÓRICOS DE SOSTENIBILIDAD (1987 – 2015)</div>
+                  <svg viewBox="0 0 540 120" class="w-full h-auto">
+                    <line x1="20" y1="45" x2="520" y2="45" stroke="#065f46" stroke-width="2.5"/>
+                    <g font-family="JetBrains Mono" font-size="8.5" text-anchor="middle">
+                      <circle cx="45" cy="45" r="5" fill="#059669"/><text x="45" y="28" font-weight="bold" fill="#065f46">1987</text><text x="45" y="65" fill="#334155">Brundtland</text>
+                      <circle cx="135" cy="45" r="5" fill="#059669"/><text x="135" y="28" font-weight="bold" fill="#065f46">1992</text><text x="135" y="65" fill="#334155">Cumbre Río</text><text x="135" y="76" fill="#64748b">(3 pilares)</text>
+                      <circle cx="225" cy="45" r="5" fill="#059669"/><text x="225" y="28" font-weight="bold" fill="#065f46">1997</text><text x="225" y="65" fill="#334155">Kioto (GEI)</text>
+                      <circle cx="315" cy="45" r="5" fill="#059669"/><text x="315" y="28" font-weight="bold" fill="#065f46">2000</text><text x="315" y="65" fill="#334155">8 ODM</text>
+                      <circle cx="405" cy="45" r="5" fill="#059669"/><text x="405" y="28" font-weight="bold" fill="#065f46">2015</text><text x="405" y="65" fill="#334155">París COP21</text><text x="405" y="76" fill="#64748b">(&lt;2°C / 1,5°C)</text>
+                      <circle cx="490" cy="45" r="5" fill="#1e3a8a"/><text x="490" y="28" font-weight="bold" fill="#1e3a8a">2015</text><text x="490" y="65" fill="#1e3a8a">17 ODS</text><text x="490" y="76" fill="#64748b">(169 metas)</text>
+                    </g>
+                  </svg>
+                </div>
+                <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                  <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">DIAGRAMA DE LA MARIPOSA · FUNDACIÓN ELLEN MACARTHUR (3 PRINCIPIOS)</div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-emerald-50 border border-emerald-300 p-2.5 rounded">
+                      <strong class="text-emerald-900">Ciclo Biológico</strong>
+                      <p class="text-slate-700 mt-0.5">Materiales biodegradables que retornan a la tierra (ej. compostaje) para regenerar nutrientes y naturaleza.</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-300 p-2.5 rounded">
+                      <strong class="text-navy-700">Ciclo Técnico</strong>
+                      <p class="text-slate-700 mt-0.5">Productos no devolubles a la tierra; retienen valor mediante mantenimiento, compartición, reutilización, reparación, remanufactura y reciclaje.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'sasp-t1-s1',
+                title: '1. Definición, hitos, 5 pilares ODS y Agenda 2030 (Ángel Pes y Ángel Castiñeira)',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5 mb-3">
+                    <li><strong>Informe Brundtland (1987, "Nuestro Futuro Común", Gro Harlem Brundtland):</strong> "La capacidad de satisfacer las necesidades del presente sin comprometer la capacidad de las generaciones futuras para satisfacer las suyas". <strong>3 pilares (Río, 1992):</strong> ambiental, social y económico.</li>
+                    <li><strong>5 Pilares de los ODS:</strong> <span class="recall">Paz, personas, planeta, prosperidad y partenariado (alianzas)</span>. 17 ODS y 169 metas ("No dejar a nadie atrás").</li>
+                    <li><strong>Agenda 2030 (Ángel Pes y Ángel Castiñeira):</strong> <em>4 Características</em>: Comprensiva, Universal, Ambiciosa, Participativa. <em>5 Principios</em>: Equidad, Interrelación de objetivos, Responsabilidad compartida, Localización y apropiación, Evaluación y rendición de cuentas.</li>
+                    <li><strong>Contribución individual y economía circular:</strong> Ejemplo <em>Garden Hotels (Circular FP)</em> con <span class="recall">95 000 kg de productos Km 0</span>. Economía lineal (extraer-producir-consumir-desechar, ej. industria textil) vs. circular (UE genera <span class="recall">&gt;225 millones de toneladas anuales</span> de residuos municipales). 3 principios Ellen MacArthur: (1) Eliminar residuos/contaminación desde diseño (ej. <em>Eko-Rec</em> transforma PET), (2) Circular productos/materiales (Diagrama de la mariposa) y (3) Regenerar la naturaleza (agricultura regenerativa).</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            id: 'sasp-t2',
+            number: 'TEMA 2',
+            title: 'Un futuro en riesgo: retos globales, greenwashing y salud ecosistémica',
+            sections: [
+              {
+                id: 'sasp-t2-s1',
+                title: '1. Retos ambientales y sociales, 2. RSC y Greenwashing, y 3. Ecosistemas, salud y políticas públicas',
+                html: `
+                  <ul class="list-disc pl-4 space-y-1.5 mb-3">
+                    <li><strong>Pérdida de biodiversidad (WWF Informe Planeta Vivo):</strong> 6.ª extinción masiva; descenso del <span class="recall">68%</span> de vertebrados en 50 años; <span class="recall">27 campos de fútbol</span> de bosque/minuto; mitad de arrecifes de coral perdidos; medio millón de insectos en peligro. <span class="recall">22 de mayo: Día Internacional de la Diversidad Biológica</span>.</li>
+                    <li><strong>5 tipos de contaminación (Ayuda en Acción):</strong> Atmosférica, hídrica, del suelo, lumínica y acústica.</li>
+                    <li><strong>Desafíos sociales:</strong> El <span class="recall">10% más rico posee el 40%</span> de ingresos mundiales. En España (Pacto Mundial Red España), el 20% más rico recibe <span class="recall">6,6 veces</span> más que el 20% más pobre (4.º país más desigual de la UE). Migraciones climáticas: <span class="recall">&gt;20 millones</span> de desplazados internos/año.</li>
+                    <li><strong>RSC y Greenwashing:</strong> Estudio Comisión Europea: <span class="recall">42%</span> de empresas hacen greenwashing. <strong>Directiva UE (17 enero 2024)</strong> prohíbe afirmaciones vagas ("eco", "natural", "biodegradable", "neutral para el clima") sin pruebas. Criterios detección (<em>Verdes Digitales</em>).</li>
+                    <li><strong>Ecosistema y salud:</strong> <span class="recall">70%</span> de enfermedades virales emergentes son zoonóticas. <em>Joaquín Araujo (Somos agua que piensa)</em>: cerebro 70%, sangre 80%, pulmones 90% y planeta 70% agua. <strong>IPBES (2019):</strong> 1 millón de especies amenazadas de 8 millones. Casos ecología enfermedad: Amazonas (malaria), Belice (malaria) y Malawi (esquistosomiasis). Océanos aportan 50% oxígeno y absorben 26% CO2 (&gt;220 especies con microplásticos). <strong>Shinrin Yoku (baños de bosque)</strong>: estudio Miyazaki y Juyoung Lee (Univ. Chiba, 600 personas).</li>
+                    <li><strong>Conservación y políticas España:</strong> <span class="recall">22 de abril: Día Internacional de la Madre Tierra</span>. Informe PNUMA "Hacer las paces con la naturaleza" (-45% CO2 en 2030 vs. 2010; cero neto 2050). <strong>COP 15 Montreal (2022)</strong>: proteger 30% tierras y océanos para 2030. Políticas España: <em>Red Natura 2000</em> (1992; 30% territorio español, &gt;1.800 espacios), <em>Infraestructura Verde</em> (2020) y <em>LESRPE / CEEA</em> (España lidera especies amenazadas en Europa: 1 de cada 10 evaluadas).</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // 8. INGLÉS PROFESIONAL (MÓDULO 8 INTEGRADO CON DEVQUIZ-HUB)
+      // =======================================================================
+      ing: {
+        code: 'ING',
+        name: 'Inglés Profesional (TSEI)',
+        quizUrl: 'https://devquiz-hub.github.io/quiz-ingles/',
+        topics: [
+          {
+            id: 'ing-t1',
+            number: 'MÓDULO 8',
+            title: 'Comunicación profesional en Educación Infantil y entorno laboral',
+            visualSvg: `
+              <div class="border border-slate-200 rounded p-3 bg-slate-50">
+                <div class="font-mono text-[11px] font-bold text-slate-700 mb-2">ESTRUCTURA DE COMUNICACIÓN PROFESIONAL EN AULA Y FAMILIAS (EN / ES)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                  <div class="bg-white border border-slate-300 p-2.5 rounded">
+                    <span class="font-mono font-bold text-navy-700">1. Classroom Routines</span>
+                    <p class="text-slate-600 mt-0.5">Circle time, snack time, nap time, tidying up, handwashing &amp; positive reinforcement.</p>
+                  </div>
+                  <div class="bg-white border border-slate-300 p-2.5 rounded">
+                    <span class="font-mono font-bold text-navy-700">2. Family Communication</span>
+                    <p class="text-slate-600 mt-0.5">Daily handover reports, developmental milestones, allergies/health notes &amp; parent meetings.</p>
+                  </div>
+                  <div class="bg-navy-700 text-white p-2.5 rounded">
+                    <span class="font-mono font-bold">3. DevQuiz Oficial</span>
+                    <p class="text-blue-100 mt-0.5">Pulsa "Abrir Cuestionario Oficial" para practicar el banco completo de preguntas de Inglés.</p>
+                  </div>
+                </div>
+              </div>
+            `,
+            sections: [
+              {
+                id: 'ing-t1-s1',
+                title: '1. Glosario técnico esencial de Educación Infantil (Early Childhood Education)',
+                html: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-300 dark:border-slate-700 text-xs">
+                      <thead>
+                        <tr class="bg-slate-100 dark:bg-slate-800 font-mono">
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Término (EN)</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Equivalente Técnico (ES)</th>
+                          <th class="border border-slate-300 dark:border-slate-700 px-3 py-2">Contexto de uso en aula / centro</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Early Childhood Educator</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Técnico/a Superior en Educación Infantil</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Perfil profesional en escuelas infantiles (0–6 años).</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Settling-in period</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Periodo de adaptación</span></td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Incorporación gradual del niño/a y la familia al centro.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Attachment figure</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Figura de apego</span></td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Referente afectivo que proporciona seguridad emocional.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Fine &amp; gross motor skills</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Motricidad fina y gruesa</span></td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Coordinación óculo-manual frente a desplazamiento global.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Safeguarding / Child protection</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Protección del menor</span></td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Protocolos de detección y prevención de riesgo o maltrato.</td></tr>
+                        <tr><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5 font-mono font-bold">Scaffolding</td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5"><span class="recall">Andamiaje (Bruner)</span></td><td class="border border-slate-300 dark:border-slate-700 px-3 py-1.5">Apoyo ajustado del adulto en la Zona de Desarrollo Próximo.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `
+              },
+              {
+                id: 'ing-t1-s2',
+                title: '2. Acceso directo al banco de entrenamiento (devquiz-hub.github.io/quiz-ingles)',
+                html: `
+                  <div class="p-3.5 rounded bg-blue-50/70 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="font-bold text-navy-900 dark:text-blue-200">Cuestionario interactivo de Inglés Profesional sincronizado</p>
+                      <p class="text-slate-700 dark:text-slate-300 mt-0.5">Puedes realizar el cuestionario completo directamente desde el botón superior <strong>"Cuestionario DevQuiz"</strong> o abrirlo en ventana independiente.</p>
+                    </div>
+                    <button type="button" onclick="openSubjectQuiz('ing', 'official')"
+                      class="px-3 py-2 rounded bg-navy-700 text-white font-mono text-xs font-semibold hover:bg-navy-800">
+                      Lanzar Quiz de Inglés →
+                    </button>
+                  </div>
+                `
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // BANCO DE PREGUNTAS DE VERIFICACIÓN RÁPIDA POR ASIGNATURA
+    // =========================================================================
+    const QUIZZES = {
+      dsa: [
+        { q: 'Según el experimento "La Situación del Extraño" (Ainsworth y Bell, 1970), ¿qué prevalencia aproximada corresponde al apego seguro?', opts: ['20 %', '65–70 %', '10–15 %', '45–50 %'], ans: 1, exp: 'En el estudio de Ainsworth y Bell (1970), el apego seguro presenta una prevalencia del 65–70 %, frente al 20 % evasivo, 10–15 % ambivalente y 10–12 % desorganizado.' },
+        { q: '¿Qué nivel ecológico de Bronfenbrenner (1987) comprende las interrelaciones entre dos o más entornos activos como hogar, escuela y barrio?', opts: ['Microsistema', 'Mesosistema', 'Exosistema', 'Macrosistema'], ans: 1, exp: 'El Mesosistema es el segundo nivel e integra las interrelaciones entre dos o más entornos donde la persona participa activamente.' },
+        { q: '¿A partir de qué edad mínima se indica que NO deben diagnosticarse la enuresis ni la encopresis (descartando antes causa orgánica)?', opts: ['Antes de los 2 años', 'Antes de los 3 años', 'Antes de los 4 o 5 años', 'Antes de los 7 años'], ans: 2, exp: 'El temario especifica que la enuresis y la encopresis no deben diagnosticarse antes de los 4 o 5 años y siempre descartando causa orgánica.' }
+      ],
+      dasp: [
+        { q: '¿Qué diferencia principal existe entre los entornos IT y OT en cuanto a su objetivo de seguridad?', opts: ['IT prioriza seguridad física y OT confidencialidad', 'IT busca integridad y confidencialidad de datos; OT busca continuidad productiva y seguridad operacional/física', 'Ambos utilizan exclusivamente sistemas SCADA', 'OT tiene mayor flexibilidad y actualización rápida que IT'], ans: 1, exp: 'IT se enfoca en integridad y confidencialidad de la información (ej. CRM), mientras OT prioriza continuidad de procesos físicos y seguridad operacional (ej. SCADA).' },
+        { q: '¿Qué marco de seguridad cibernética no confía automáticamente en ningún usuario ni dispositivo dentro o fuera de la red corporativa sin verificar antes identidad y autorización?', opts: ['Vendor Lock-in', 'Zero Trust', 'DigComp', 'Hadoop MapReduce'], ans: 1, exp: 'Zero Trust es el enfoque estratégico que exige verificar identidad y autorización de todo usuario o dispositivo dentro y fuera de la red.' },
+        { q: '¿Cuál es el porcentaje de reducción de costes logísticos citado en el caso cuantitativo de Big Data aplicado a un retailer online?', opts: ['-15 %', '-20 %', '-30 %', '-40 %'], ans: 3, exp: 'El caso cuantitativo del retailer online cita una reducción del -40 % en costes logísticos y mejor gestión de inventario.' }
+      ],
+      eco: [
+        { q: 'Según Halliday, ¿qué función de la Fase I (10–18 meses) utiliza el niño para investigar y aprender mediante preguntas como "¿Por qué?"?', opts: ['Reguladora', 'Heurística', 'Ritual', 'Instrumental'], ans: 1, exp: 'En la Fase I de Halliday (10–18 m), la función heurística sirve para investigar/aprender ("¿Por qué?").' },
+        { q: '¿Cuántas formas de mano y cuántas posiciones respecto al rostro combina la Palabra Complementada?', opts: ['8 formas de mano en 3 posiciones (mejilla, mentón y garganta)', '5 formas de mano en 2 posiciones', '10 formas de mano en 4 posiciones', '3 formas de mano en 8 posiciones'], ans: 0, exp: 'La Palabra Complementada combina lectura labial con 8 formas de mano en 3 posiciones respecto al rostro (mejilla, mentón y garganta).' },
+        { q: '¿A partir de qué edad se diagnostica una dislalia funcional articulatoria (sin afectación del SNC/SNP ni malformaciones)?', opts: ['Mayores de 2 años', 'Mayores de 3 años', 'Mayores de 4 años', 'Mayores de 6 años'], ans: 2, exp: 'La dislalia funcional articulatoria se diagnostica en mayores de 4 años (y las fonológicas si persisten tras los 5 años).' }
+      ],
+      hhss: [
+        { q: 'Según Edward T. Hall (1976), ¿qué rango comprende la "zona personal" (propia del grupo de trabajo o amigos menos cercanos)?', opts: ['0 – 45 cm', '45 cm – 1,20 m', '1,20 – 3,65 m', 'Más de 3,65 m'], ans: 1, exp: 'Hall delimita: íntima (0–45 cm), personal (45 cm–1,20 m), social (1,20–3,65 m) y pública (>3,65 m).' },
+        { q: 'En un sociograma, ¿cómo se denomina al miembro que NO recibe elecciones pero SÍ las emite hacia otros?', opts: ['Aislado', 'Marginado', 'Integrado', 'Líder'], ans: 1, exp: 'El marginado no recibe elecciones pero sí emite; el aislado ni recibe ni emite elecciones.' },
+        { q: '¿Qué autor clasifica las voces en aguda, plana, hueca y robusta?', opts: ['Ostwald (1963)', 'Ekman (1991)', 'Argyle (1969)', 'Henley (1977)'], ans: 0, exp: 'Ostwald (1963) establece la tipología paralingüística de voz aguda, plana, hueca y robusta.' }
+      ],
+      ifam: [
+        { q: 'Según la EU KIDS ACT (2026), ¿qué edades establece para el acceso digital y la apertura de cuenta propia?', opts: ['Prohíbe a menores de 14 y cuenta propia a los 16', 'Prohíbe el acceso a menores de 13 años y fija 15 años para cuenta propia', 'Prohíbe a menores de 12 y cuenta propia a los 14', 'No establece límites de edad'], ans: 1, exp: 'La EU KIDS ACT (2026) prohíbe el acceso a menores de 13 años y fija la edad mínima de 15 años para abrir una cuenta propia.' },
+        { q: '¿Cuál es la ratio habitual de atención directa en centros residenciales para menores de 3 años durante el día?', opts: ['1 trabajador/a por cada 8–10 menores', '1 trabajador/a por cada 4 menores', '1 trabajador/a por cada 12 menores', '2 trabajadores por cada 15 menores'], ans: 1, exp: 'En centros residenciales para menores de 3 años suele haber 1 trabajador/a por cada 4 menores de día y 1 en turno de noche.' },
+        { q: '¿Qué estilo educativo familiar conjuga afectividad y límites subrayando la asimetría entre progenitores e hijos?', opts: ['Estilo indulgente o permisivo', 'Estilo negligente', 'Estilo inductivo de disciplina', 'Estilo laissez-faire'], ans: 2, exp: 'El estilo inductivo de disciplina conjuga afectividad y límites subrayando la asimetría entre progenitores e hijos.' }
+      ],
+      ipe2: [
+        { q: 'En la Matriz de Eisenhower, ¿qué acción corresponde al Cuadrante 2 (importante pero no urgente)?', opts: ['Hacer ahora', 'Planificar', 'Delegar', 'Eliminar'], ans: 1, exp: 'C1 (urgente+importante)=hacer ahora; C2 (importante+no urgente)=planificar; C3=delegar; C4=eliminar.' },
+        { q: '¿Cuáles son las 5 etapas del Design Thinking en orden correcto?', opts: ['Construir, medir, aprender, iterar, lanzar', 'Empatizar, definir, idear, prototipar y testear', 'Formación, tormenta, normalización, desempeño, disolución', 'Situación, tarea, acción, resultado, seguimiento'], ans: 1, exp: 'El Design Thinking consta de 5 etapas: empatizar, definir, idear, prototipar y testear.' },
+        { q: '¿Qué documento Europass acredita las cualificaciones no universitarias?', opts: ['Pasaporte de Lenguas Europass', 'Suplemento al Título/Diploma', 'Suplemento al Certificado', 'Movilidad Europass'], ans: 2, exp: 'El Suplemento al Certificado corresponde a cualificaciones no universitarias.' }
+      ],
+      sasp: [
+        { q: '¿Qué porcentaje de empresas analizadas en distintos sectores realizaba greenwashing según el estudio de la Comisión Europea?', opts: ['26 %', '42 %', '68 %', '70 %'], ans: 1, exp: 'El estudio de cribado de sitios web de la Comisión Europea concluyó que el 42 % de las empresas analizadas realizaban greenwashing.' },
+        { q: '¿Qué acuerdo de 2022 fijó la meta de proteger el 30 % de tierras y océanos para 2030?', opts: ['Protocolo de Kioto', 'Acuerdo de París (COP21)', 'COP 15 de Biodiversidad (Montreal, 2022)', 'Informe Brundtland'], ans: 2, exp: 'La COP 15 de Biodiversidad (Montreal, 2022) acordó proteger el 30 % de tierras y océanos para 2030.' },
+        { q: 'En el Diagrama de la Mariposa de la Fundación Ellen MacArthur, ¿qué ocurre en el ciclo biológico?', opts: ['Los productos electrónicos se remanufacturan', 'Los materiales biodegradables retornan a la tierra (ej. compostaje) para regenerar nutrientes', 'Se extraen combustibles fósiles', 'Se envían residuos a vertedero controlado'], ans: 1, exp: 'El ciclo biológico devuelve materiales biodegradables a la tierra para regenerar nutrientes y naturaleza.' }
+      ],
+      ing: [
+        { q: 'How is "periodo de adaptación" translated into professional Early Childhood Education English?', opts: ['Assessment period', 'Settling-in period', 'Playtime schedule', 'Handover routine'], ans: 1, exp: '"Settling-in period" es el término técnico estándar para el periodo de adaptación en escuelas infantiles.' },
+        { q: 'What does Bruner\'s concept of "scaffolding" refer to in early language acquisition?', opts: ['Punishing grammatical mistakes', 'Adjusted adult support that helps the child reach a higher level of independence', 'Memorizing vocabulary lists without context', 'Silent observation without interaction'], ans: 1, exp: 'Scaffolding (andamiaje) es el apoyo estructurado y temporal del adulto en la Zona de Desarrollo Próximo.' }
+      ]
+    };
+
+    // =========================================================================
+    // ESTADO, ENRUTAMIENTO HASH Y PERSISTENCIA
+    // =========================================================================
+    const STORAGE_KEY = 'tsei_lab_completed_topics_v2';
+    const THEME_KEY = 'tsei_lab_theme_v1';
+    let currentSubject = 'dsa';
+    let completedTopics = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let allExpanded = true;
+
+    const subjectTabsEl = document.getElementById('subjectTabs');
+    const mainContentEl = document.getElementById('mainContent');
+    const sidebarAnchorsEl = document.getElementById('sidebarAnchors');
+    const sidebarSubjectCodeEl = document.getElementById('sidebarSubjectCode');
+    const searchInputEl = document.getElementById('searchInput');
+    const searchResultsBarEl = document.getElementById('searchResultsBar');
+    const searchSummaryEl = document.getElementById('searchSummary');
+    const searchCrossLinksEl = document.getElementById('searchCrossLinks');
+
+    // Tema oscuro / claro
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('darkModeIcon').textContent = isDark ? '☀' : '☾';
+      localStorage.setItem(THEME_KEY, theme);
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    document.getElementById('darkModeBtn').addEventListener('click', () => {
+      applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // Sincronización con URL Hash (#dsa o #dsa/dsa-t1-s2)
+    function parseHash() {
+      const raw = window.location.hash.replace('#', '');
+      if (!raw) return;
+      const [subKey, anchorId] = raw.split('/');
+      if (SYLLABUS[subKey]) {
+        currentSubject = subKey;
+        if (anchorId) {
+          setTimeout(() => {
+            const target = document.getElementById(anchorId);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 80);
+        }
+      }
+    }
+
+    function updateHash(subKey, anchorId = '') {
+      const nextHash = anchorId ? `#${subKey}/${anchorId}` : `#${subKey}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedTopics]));
+      updateProgressUI();
+      renderTabs();
+    }
+
+    function updateProgressUI() {
+      const allTopics = Object.values(SYLLABUS).flatMap(s => s.topics);
+      const totalAll = allTopics.length;
+      const doneAll = allTopics.filter(t => completedTopics.has(t.id)).length;
+      const pctAll = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+      document.getElementById('globalProgressText').textContent = `${doneAll}/${totalAll} (${pctAll}%)`;
+      document.getElementById('globalProgressBar').style.width = `${pctAll}%`;
+
+      const sub = SYLLABUS[currentSubject];
+      const totalSub = sub.topics.length;
+      const doneSub = sub.topics.filter(t => completedTopics.has(t.id)).length;
+      const pctSub = totalSub ? Math.round((doneSub / totalSub) * 100) : 0;
+
+      document.getElementById('subjectProgressLabel').textContent = `Progreso ${sub.code}`;
+      document.getElementById('subjectProgressText').textContent = `${doneSub}/${totalSub} (${pctSub}%)`;
+      document.getElementById('subjectProgressBar').style.width = `${pctSub}%`;
+    }
+
+    function renderTabs() {
+      subjectTabsEl.innerHTML = Object.entries(SYLLABUS).map(([key, sub]) => {
+        const active = key === currentSubject;
+        const done = sub.topics.filter(t => completedTopics.has(t.id)).length;
+        const total = sub.topics.length;
+        const isDoneAll = done === total;
+        return `
+          <button type="button" role="tab" aria-selected="${active}" data-subject="${key}"
+            class="shrink-0 inline-flex items-center gap-2 px-3 py-1.5 rounded text-xs font-semibold border transition ${
+              active
+                ? 'bg-navy-700 text-white border-navy-700 shadow-sm'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }">
+            <span class="font-mono">${sub.code}</span>
+            <span class="hidden sm:inline font-normal opacity-90 truncate max-w-[125px]">${sub.name}</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded font-mono ${
+              active
+                ? 'bg-white/20 text-white'
+                : isDoneAll
+                  ? 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+            }">${done}/${total}</span>
+          </button>
+        `;
+      }).join('');
+
+      subjectTabsEl.querySelectorAll('button[data-subject]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSubject = btn.dataset.subject;
+          updateHash(currentSubject);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderSidebar() {
+      const sub = SYLLABUS[currentSubject];
+      sidebarSubjectCodeEl.textContent = `${sub.code} · ÍNDICE`;
+      sidebarAnchorsEl.innerHTML = sub.topics.map(topic => `
+        <div class="space-y-1">
+          <a href="#${currentSubject}/${topic.id}" data-anchor="${topic.id}" class="block font-mono font-bold text-navy-700 dark:text-blue-400 hover:underline">
+            ${topic.number} · ${topic.title}
+          </a>
+          <ul class="border-l-2 border-slate-200 dark:border-slate-700 pl-2.5 space-y-1">
+            ${topic.sections.map(sec => `
+              <li>
+                <a href="#${currentSubject}/${sec.id}" data-anchor="${sec.id}" class="block text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white leading-snug py-0.5">
+                  ${sec.title}
+                </a>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      sidebarAnchorsEl.querySelectorAll('a[data-anchor]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const anchorId = a.dataset.anchor;
+          updateHash(currentSubject, anchorId);
+          const el = document.getElementById(anchorId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+          if (window.innerWidth < 1024) {
+            document.getElementById('sidebarDrawer').classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    function renderSubjectContent() {
+      const sub = SYLLABUS[currentSubject];
+      mainContentEl.innerHTML = `
+        <!-- Cabecera de Asignatura con Acceso Directo al Cuestionario -->
+        <div class="lab-card p-5 border-l-4 border-l-navy-700 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-navy-700 dark:text-blue-400">Módulo Profesional · ${sub.code}</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-0.5">${sub.name}</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
+              ${sub.topics.length} BLOQUE(S)
+            </span>
+            <button type="button" onclick="openSubjectQuiz('${currentSubject}', 'official')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-semibold rounded bg-navy-700 text-white hover:bg-navy-800 shadow-sm">
+              <span>Abrir Cuestionario Oficial (${sub.code})</span>
+            </button>
+          </div>
+        </div>
+
+        ${sub.topics.map(topic => {
+          const isChecked = completedTopics.has(topic.id);
+          return `
+            <article id="${topic.id}" class="topic-article space-y-4 scroll-mt-32">
+              <div class="lab-card p-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-mono text-blue-300 uppercase">${sub.code} · ${topic.number}</span>
+                  <h3 class="text-base sm:text-lg font-bold">${topic.title}</h3>
+                </div>
+                <label class="no-print inline-flex items-center gap-2 text-xs font-mono bg-slate-800 px-3 py-1.5 rounded border border-slate-700 cursor-pointer select-none hover:bg-slate-700">
+                  <input type="checkbox" class="topic-checkbox accent-emerald-500 w-4 h-4" data-topic="${topic.id}" ${isChecked ? 'checked' : ''} />
+                  <span>${isChecked ? 'Repasado ✓' : 'Marcar repasado'}</span>
+                </label>
+              </div>
+
+              ${topic.visualSvg ? `
+                <div class="lab-card overflow-hidden">
+                  <div class="lab-header px-4 py-2 font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase">
+                    Esquema Visual y Síntesis Gráfica · ${topic.number}
+                  </div>
+                  <div class="p-3.5">${topic.visualSvg}</div>
+                </div>
+              ` : ''}
+
+              ${topic.sections.map(sec => `
+                <section id="${sec.id}" class="lab-card overflow-hidden section-block scroll-mt-32" data-searchable>
+                  <button type="button" class="section-toggle w-full lab-header px-4 py-2.5 flex items-center justify-between text-left hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition">
+                    <span class="font-mono text-xs font-bold text-slate-800 dark:text-slate-100 uppercase pr-3">${sec.title}</span>
+                    <span class="chevron font-mono text-xs text-slate-500 shrink-0">▼</span>
+                  </button>
+                  <div class="section-body p-4 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                    ${sec.html}
+                  </div>
+                </section>
+              `).join('')}
+            </article>
+          `;
+        }).join('')}
+      `;
+
+      // Checkboxes de progreso
+      mainContentEl.querySelectorAll('.topic-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.topic;
+          if (e.target.checked) completedTopics.add(id);
+          else completedTopics.delete(id);
+          e.target.nextElementSibling.textContent = e.target.checked ? 'Repasado ✓' : 'Marcar repasado';
+          saveProgress();
+        });
+      });
+
+      // Colapsar / expandir bloques individuales
+      mainContentEl.querySelectorAll('.section-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const chev = btn.querySelector('.chevron');
+          body.classList.toggle('hidden');
+          chev.textContent = body.classList.contains('hidden') ? '▶' : '▼';
+        });
+      });
+
+      // Revelar claves en Modo Autoevaluación
+      mainContentEl.querySelectorAll('.recall').forEach(el => {
+        el.addEventListener('click', () => {
+          if (document.body.classList.contains('recall-mode')) {
+            el.classList.toggle('revealed');
+          }
+        });
+      });
+
+      applySearchFilter();
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderSidebar();
+      renderSubjectContent();
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // BUSCADOR GLOBAL EN TIEMPO REAL + ATAJOS DE TECLADO
+    // =========================================================================
+    function applySearchFilter() {
+      const q = searchInputEl.value.trim().toLowerCase();
+      const blocks = mainContentEl.querySelectorAll('[data-searchable]');
+
+      if (!q) {
+        blocks.forEach(b => b.classList.remove('hidden'));
+        searchResultsBarEl.classList.add('hidden');
+        return;
+      }
+
+      let localMatches = 0;
+      blocks.forEach(b => {
+        const match = b.textContent.toLowerCase().includes(q);
+        b.classList.toggle('hidden', !match);
+        if (match) localMatches++;
+      });
+
+      const crossMatches = Object.entries(SYLLABUS).map(([key, sub]) => {
+        const count = sub.topics.reduce((acc, t) => {
+          return acc + t.sections.filter(s => (s.title + ' ' + s.html).toLowerCase().includes(q)).length;
+        }, 0);
+        return { key, code: sub.code, count };
+      }).filter(item => item.count > 0);
+
+      searchResultsBarEl.classList.remove('hidden');
+      searchSummaryEl.textContent = `Búsqueda "${searchInputEl.value}": ${localMatches} bloque(s) en ${SYLLABUS[currentSubject].code}`;
+      searchCrossLinksEl.innerHTML = crossMatches.map(m => `
+        <button type="button" data-jump-sub="${m.key}"
+          class="px-2 py-0.5 rounded font-mono text-[11px] border ${
+            m.key === currentSubject
+              ? 'bg-navy-700 text-white border-navy-700'
+              : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-amber-300 hover:bg-amber-100'
+          }">
+          ${m.code} (${m.count})
+        </button>
+      `).join('');
+
+      searchCrossLinksEl.querySelectorAll('button[data-jump-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentSubject = btn.dataset.jumpSub;
+          updateHash(currentSubject);
+          renderAll();
+        });
+      });
+    }
+
+    searchInputEl.addEventListener('input', applySearchFilter);
+
+    // Atajos de teclado (/ para buscar, Esc para limpiar/cerrar)
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'k')) && document.activeElement !== searchInputEl) {
+        e.preventDefault();
+        searchInputEl.focus();
+      } else if (e.key === 'Escape') {
+        if (!quizModal.classList.contains('hidden')) {
+          quizModal.classList.add('hidden');
+        } else if (searchInputEl.value) {
+          searchInputEl.value = '';
+          applySearchFilter();
+        }
+      }
+    });
+
+    // =========================================================================
+    // CONTROLES DE BARRA SUPERIOR, EXPORTACIÓN Y MODAL DUAL DE CUESTIONARIO
+    // =========================================================================
+    const revealAllRecallBtn = document.getElementById('revealAllRecallBtn');
+    let allRecallRevealed = false;
+
+    document.getElementById('recallBtn').addEventListener('click', () => {
+      document.body.classList.toggle('recall-mode');
+      const active = document.body.classList.contains('recall-mode');
+      const dot = document.getElementById('recallIndicator');
+      dot.className = active ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-400';
+      revealAllRecallBtn.classList.toggle('hidden', !active);
+      if (!active) {
+        allRecallRevealed = false;
+        revealAllRecallBtn.textContent = 'Revelar claves';
+        document.querySelectorAll('.recall.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
+
+    revealAllRecallBtn.addEventListener('click', () => {
+      allRecallRevealed = !allRecallRevealed;
+      revealAllRecallBtn.textContent = allRecallRevealed ? 'Ocultar claves' : 'Revelar claves';
+      document.querySelectorAll('.recall').forEach(el => el.classList.toggle('revealed', allRecallRevealed));
+    });
+
+    document.getElementById('toggleAllBtn').addEventListener('click', (e) => {
+      allExpanded = !allExpanded;
+      e.target.textContent = allExpanded ? 'Contraer todo' : 'Expandir todo';
+      mainContentEl.querySelectorAll('.section-body').forEach(b => b.classList.toggle('hidden', !allExpanded));
+      mainContentEl.querySelectorAll('.chevron').forEach(c => c.textContent = allExpanded ? '▼' : '▶');
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // Exportar / Importar progreso JSON
+    document.getElementById('exportProgressBtn').addEventListener('click', () => {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), completedTopics: [...completedTopics] }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `progreso-tsei-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importProgressInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.completedTopics)) {
+            completedTopics = new Set(data.completedTopics);
+            saveProgress();
+            renderSubjectContent();
+          }
+        } catch (_) {
+          alert('El archivo JSON seleccionado no tiene un formato válido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Drawer móvil
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebarDrawer').classList.remove('hidden');
+    });
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebarDrawer').classList.add('hidden');
+    });
+
+    // Modal Dual: Cuestionario Oficial DevQuiz-Hub + Repaso Rápido
+    const quizModal = document.getElementById('quizModal');
+    const officialQuizContainer = document.getElementById('officialQuizContainer');
+    const officialQuizIframe = document.getElementById('officialQuizIframe');
+    const quickQuizContainer = document.getElementById('quickQuizContainer');
+    const tabOfficialQuiz = document.getElementById('tabOfficialQuiz');
+    const tabQuickQuiz = document.getElementById('tabQuickQuiz');
+    const externalQuizLink = document.getElementById('externalQuizLink');
+    const quizModalBody = document.getElementById('quizModalBody');
+    const quizScoreText = document.getElementById('quizScoreText');
+
+    function switchQuizMode(mode) {
+      const isOfficial = mode === 'official';
+      officialQuizContainer.classList.toggle('hidden', !isOfficial);
+      quickQuizContainer.classList.toggle('hidden', isOfficial);
+
+      tabOfficialQuiz.className = isOfficial
+        ? 'px-2.5 py-1 bg-navy-700 text-white font-semibold'
+        : 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50';
+
+      tabQuickQuiz.className = !isOfficial
+        ? 'px-2.5 py-1 bg-navy-700 text-white font-semibold'
+        : 'px-2.5 py-1 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50';
+    }
+
+    function renderQuickQuiz(subKey) {
+      const questions = QUIZZES[subKey] || [];
+      quizScoreText.textContent = `0 / ${questions.length} preguntas respondidas`;
+      let answered = 0;
+      let correct = 0;
+
+      quizModalBody.innerHTML = questions.map((item, idx) => `
+        <div class="border border-slate-200 dark:border-slate-700 rounded p-3.5 bg-slate-50/70 dark:bg-slate-800/60 space-y-2" data-q-idx="${idx}">
+          <p class="font-bold text-slate-900 dark:text-white">${idx + 1}. ${item.q}</p>
+          <div class="grid grid-cols-1 gap-1.5">
+            ${item.opts.map((opt, oIdx) => `
+              <button type="button" data-opt="${oIdx}"
+                class="q-opt text-left px-3 py-2 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                ${String.fromCharCode(97 + oIdx)}) ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="q-exp hidden p-2.5 rounded bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 text-navy-900 dark:text-blue-200 leading-relaxed">
+            <strong>Explicación:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+
+      quizModalBody.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('[data-q-idx]');
+          if (card.dataset.done === '1') return;
+          card.dataset.done = '1';
+          const qIdx = Number(card.dataset.qIdx);
+          const chosen = Number(btn.dataset.opt);
+          const right = questions[qIdx].ans;
+
+          answered++;
+          if (chosen === right) {
+            correct++;
+            btn.className = 'q-opt text-left px-3 py-2 rounded border border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+          } else {
+            btn.className = 'q-opt text-left px-3 py-2 rounded border border-rose-500 bg-rose-100 text-rose-950';
+            const rightBtn = card.querySelectorAll('.q-opt')[right];
+            rightBtn.className = 'q-opt text-left px-3 py-2 rounded border border-emerald-500 bg-emerald-100 text-emerald-950 font-semibold';
+          }
+          card.querySelector('.q-exp').classList.remove('hidden');
+          quizScoreText.textContent = `Resultado: ${correct} aciertos de ${answered} (${questions.length} preguntas)`;
+        });
+      });
+    }
+
+    window.openSubjectQuiz = function(subKey = currentSubject, initialMode = 'official') {
+      const sub = SYLLABUS[subKey];
+      document.getElementById('quizModalBadge').textContent = `DEVQUIZ-HUB · ${sub.code}`;
+      document.getElementById('quizModalTitle').textContent = `${sub.name}`;
+      externalQuizLink.href = sub.quizUrl;
+
+      if (officialQuizIframe.src !== sub.quizUrl) {
+        officialQuizIframe.src = sub.quizUrl;
+      }
+
+      renderQuickQuiz(subKey);
+      switchQuizMode(initialMode);
+      quizModal.classList.remove('hidden');
+    };
+
+    tabOfficialQuiz.addEventListener('click', () => switchQuizMode('official'));
+    tabQuickQuiz.addEventListener('click', () => switchQuizMode('quick'));
+
+    document.getElementById('openQuizBtn').addEventListener('click', () => openSubjectQuiz(currentSubject, 'official'));
+    document.getElementById('closeQuizBtn').addEventListener('click', () => quizModal.classList.add('hidden'));
+    document.getElementById('resetQuizBtn').addEventListener('click', () => renderQuickQuiz(currentSubject));
+    quizModal.addEventListener('click', (e) => {
+      if (e.target === quizModal) quizModal.classList.add('hidden');
+    });
+
+    // Inicializar
+    parseHash();
+    renderAll();
+  </script>
+</body>
+</html>
