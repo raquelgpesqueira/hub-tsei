@@ -1,4 +1,4 @@
-# tsei-study-hub 🧠
+# hub-tsei 🧠
 
 Interactive technical study hub for **CFGS Educación Infantil (TSEI)** covering 7 core modules with structured notes, SVG diagrams/timelines, active recall mode, real-time search, progress tracking, and quick verification tests.
 
